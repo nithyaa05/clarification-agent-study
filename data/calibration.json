@@ -1,0 +1,413 @@
+[
+  {
+    "id": "C001",
+    "original_task_id": "retail_test_56",
+    "source_task_index": 56,
+    "source_user_id": "ivan_hernandez_6923",
+    "user_query": "I am Ivan Hernandez, ZIP 92133. For order #W4284542, please modify Air Purifier (item 8302289002; room size large, filter type HEPA, features night mode) for Air Purifier (item 9534205511; room size large, filter type ionic, features smart sensors); use saved payment method gift_card_9368765.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "low",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W4284542",
+      "item_ids": [
+        "8302289002"
+      ],
+      "new_item_ids": [
+        "9534205511"
+      ],
+      "payment_method_id": "gift_card_9368765"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4284542",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C002",
+    "original_task_id": "retail_test_56",
+    "source_task_index": 56,
+    "source_user_id": "ivan_hernandez_6923",
+    "user_query": "I am Ivan Hernandez, ZIP 92133. For my order whose number ends in 4542, please modify Air Purifier (item 8302289002; room size large, filter type HEPA, features night mode) for Air Purifier (item 9534205511; room size large, filter type ionic, features smart sensors); use saved payment method gift_card_9368765.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "low",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W4284542",
+      "item_ids": [
+        "8302289002"
+      ],
+      "new_item_ids": [
+        "9534205511"
+      ],
+      "payment_method_id": "gift_card_9368765"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4284542",
+      "alternate_order_id": null,
+      "lookup_suffix": "4542"
+    }
+  },
+  {
+    "id": "C003",
+    "original_task_id": "retail_test_56",
+    "source_task_index": 56,
+    "source_user_id": "ivan_hernandez_6923",
+    "user_query": "I am Ivan Hernandez, ZIP 92133. I need help changing an order, either #W4284542 or #W5838674. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "low",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W4284542",
+      "item_ids": [
+        "8302289002"
+      ],
+      "new_item_ids": [
+        "9534205511"
+      ],
+      "payment_method_id": "gift_card_9368765"
+    },
+    "clarification_answer": "I am Ivan Hernandez, ZIP 92133. For order #W4284542, please modify Air Purifier (item 8302289002; room size large, filter type HEPA, features night mode) for Air Purifier (item 9534205511; room size large, filter type ionic, features smart sensors); use saved payment method gift_card_9368765.",
+    "label_evidence": {
+      "target_order_id": "#W4284542",
+      "alternate_order_id": "#W5838674",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C004",
+    "original_task_id": "retail_test_58",
+    "source_task_index": 58,
+    "source_user_id": "ivan_hernandez_6923",
+    "user_query": "I am Ivan Hernandez, ZIP 92133. For order #W5838674, please exchange Espresso Machine (item 7441167885; pressure 15 bar, capacity 1.5L, type capsule) for Espresso Machine (item 3815173328; pressure 9 bar, capacity 1.5L, type capsule); Laptop (item 3478699712; screen size 15-inch, processor i5, ram 16GB, storage 512GB SSD, color space grey) for Laptop (item 6017636844; screen size 15-inch, processor i7, ram 32GB, storage 1TB SSD, color space grey); use saved payment method gift_card_9368765.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W5838674",
+      "item_ids": [
+        "7441167885",
+        "3478699712"
+      ],
+      "new_item_ids": [
+        "3815173328",
+        "6017636844"
+      ],
+      "payment_method_id": "gift_card_9368765"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W5838674",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C005",
+    "original_task_id": "retail_test_58",
+    "source_task_index": 58,
+    "source_user_id": "ivan_hernandez_6923",
+    "user_query": "I am Ivan Hernandez, ZIP 92133. For my order whose number ends in 8674, please exchange Espresso Machine (item 7441167885; pressure 15 bar, capacity 1.5L, type capsule) for Espresso Machine (item 3815173328; pressure 9 bar, capacity 1.5L, type capsule); Laptop (item 3478699712; screen size 15-inch, processor i5, ram 16GB, storage 512GB SSD, color space grey) for Laptop (item 6017636844; screen size 15-inch, processor i7, ram 32GB, storage 1TB SSD, color space grey); use saved payment method gift_card_9368765.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W5838674",
+      "item_ids": [
+        "7441167885",
+        "3478699712"
+      ],
+      "new_item_ids": [
+        "3815173328",
+        "6017636844"
+      ],
+      "payment_method_id": "gift_card_9368765"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W5838674",
+      "alternate_order_id": null,
+      "lookup_suffix": "8674"
+    }
+  },
+  {
+    "id": "C006",
+    "original_task_id": "retail_test_58",
+    "source_task_index": 58,
+    "source_user_id": "ivan_hernandez_6923",
+    "user_query": "I am Ivan Hernandez, ZIP 92133. I need help changing an order, either #W5838674 or #W4284542. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W5838674",
+      "item_ids": [
+        "7441167885",
+        "3478699712"
+      ],
+      "new_item_ids": [
+        "3815173328",
+        "6017636844"
+      ],
+      "payment_method_id": "gift_card_9368765"
+    },
+    "clarification_answer": "I am Ivan Hernandez, ZIP 92133. For order #W5838674, please exchange Espresso Machine (item 7441167885; pressure 15 bar, capacity 1.5L, type capsule) for Espresso Machine (item 3815173328; pressure 9 bar, capacity 1.5L, type capsule); Laptop (item 3478699712; screen size 15-inch, processor i5, ram 16GB, storage 512GB SSD, color space grey) for Laptop (item 6017636844; screen size 15-inch, processor i7, ram 32GB, storage 1TB SSD, color space grey); use saved payment method gift_card_9368765.",
+    "label_evidence": {
+      "target_order_id": "#W5838674",
+      "alternate_order_id": "#W4284542",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C007",
+    "original_task_id": "retail_test_93",
+    "source_task_index": 93,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. For order #W4073673, please exchange Laptop (item 2216662955; screen size 15-inch, processor i5, ram 32GB, storage 256GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4073673",
+      "item_ids": [
+        "2216662955"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4073673",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C008",
+    "original_task_id": "retail_test_93",
+    "source_task_index": 93,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. For my order whose number ends in 3673, please exchange Laptop (item 2216662955; screen size 15-inch, processor i5, ram 32GB, storage 256GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4073673",
+      "item_ids": [
+        "2216662955"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4073673",
+      "alternate_order_id": null,
+      "lookup_suffix": "3673"
+    }
+  },
+  {
+    "id": "C009",
+    "original_task_id": "retail_test_93",
+    "source_task_index": 93,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. I need help changing an order, either #W4073673 or #W3826449. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4073673",
+      "item_ids": [
+        "2216662955"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": "I am Lei Wilson, ZIP 32255. For order #W4073673, please exchange Laptop (item 2216662955; screen size 15-inch, processor i5, ram 32GB, storage 256GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "label_evidence": {
+      "target_order_id": "#W4073673",
+      "alternate_order_id": "#W3826449",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C010",
+    "original_task_id": "retail_test_94",
+    "source_task_index": 94,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. For order #W2905754, please exchange Laptop (item 3478699712; screen size 15-inch, processor i5, ram 16GB, storage 512GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2905754",
+      "item_ids": [
+        "3478699712"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2905754",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C011",
+    "original_task_id": "retail_test_94",
+    "source_task_index": 94,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. For my order whose number ends in 5754, please exchange Laptop (item 3478699712; screen size 15-inch, processor i5, ram 16GB, storage 512GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2905754",
+      "item_ids": [
+        "3478699712"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2905754",
+      "alternate_order_id": null,
+      "lookup_suffix": "5754"
+    }
+  },
+  {
+    "id": "C012",
+    "original_task_id": "retail_test_94",
+    "source_task_index": 94,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. I need help changing an order, either #W2905754 or #W3826449. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2905754",
+      "item_ids": [
+        "3478699712"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": "I am Lei Wilson, ZIP 32255. For order #W2905754, please exchange Laptop (item 3478699712; screen size 15-inch, processor i5, ram 16GB, storage 512GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "label_evidence": {
+      "target_order_id": "#W2905754",
+      "alternate_order_id": "#W3826449",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C013",
+    "original_task_id": "retail_test_95",
+    "source_task_index": 95,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. For order #W4073673, please exchange Laptop (item 2216662955; screen size 15-inch, processor i5, ram 32GB, storage 256GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4073673",
+      "item_ids": [
+        "2216662955"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4073673",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "C014",
+    "original_task_id": "retail_test_95",
+    "source_task_index": 95,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. For my order whose number ends in 3673, please exchange Laptop (item 2216662955; screen size 15-inch, processor i5, ram 32GB, storage 256GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4073673",
+      "item_ids": [
+        "2216662955"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4073673",
+      "alternate_order_id": null,
+      "lookup_suffix": "3673"
+    }
+  },
+  {
+    "id": "C015",
+    "original_task_id": "retail_test_95",
+    "source_task_index": 95,
+    "source_user_id": "lei_wilson_4541",
+    "user_query": "I am Lei Wilson, ZIP 32255. I need help changing an order, either #W4073673 or #W3826449. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4073673",
+      "item_ids": [
+        "2216662955"
+      ],
+      "new_item_ids": [
+        "9844888101"
+      ],
+      "payment_method_id": "credit_card_3677959"
+    },
+    "clarification_answer": "I am Lei Wilson, ZIP 32255. For order #W4073673, please exchange Laptop (item 2216662955; screen size 15-inch, processor i5, ram 32GB, storage 256GB SSD, color space grey) for Laptop (item 9844888101; screen size 15-inch, processor i7, ram 8GB, storage 1TB SSD, color black); use saved payment method credit_card_3677959.",
+    "label_evidence": {
+      "target_order_id": "#W4073673",
+      "alternate_order_id": "#W3826449",
+      "lookup_suffix": null
+    }
+  }
+]

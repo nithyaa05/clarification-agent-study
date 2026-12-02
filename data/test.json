@@ -1,0 +1,2333 @@
+[
+  {
+    "id": "T001",
+    "original_task_id": "retail_test_0",
+    "source_task_index": 0,
+    "source_user_id": "yusuf_rossi_9620",
+    "user_query": "I am Yusuf Rossi, ZIP 19122. For order #W2378156, please exchange Mechanical Keyboard (item 1151293680; switch type linear, backlight RGB, size full size) for Mechanical Keyboard (item 7706410293; switch type clicky, backlight none, size full size); Smart Thermostat (item 4983901480; compatibility Apple HomeKit, color black) for Smart Thermostat (item 7747408585; compatibility Google Assistant, color black); use saved payment method credit_card_9513926.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2378156",
+      "item_ids": [
+        "1151293680",
+        "4983901480"
+      ],
+      "new_item_ids": [
+        "7706410293",
+        "7747408585"
+      ],
+      "payment_method_id": "credit_card_9513926"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2378156",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T002",
+    "original_task_id": "retail_test_0",
+    "source_task_index": 0,
+    "source_user_id": "yusuf_rossi_9620",
+    "user_query": "I am Yusuf Rossi, ZIP 19122. For my order whose number ends in 8156, please exchange Mechanical Keyboard (item 1151293680; switch type linear, backlight RGB, size full size) for Mechanical Keyboard (item 7706410293; switch type clicky, backlight none, size full size); Smart Thermostat (item 4983901480; compatibility Apple HomeKit, color black) for Smart Thermostat (item 7747408585; compatibility Google Assistant, color black); use saved payment method credit_card_9513926.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2378156",
+      "item_ids": [
+        "1151293680",
+        "4983901480"
+      ],
+      "new_item_ids": [
+        "7706410293",
+        "7747408585"
+      ],
+      "payment_method_id": "credit_card_9513926"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2378156",
+      "alternate_order_id": null,
+      "lookup_suffix": "8156"
+    }
+  },
+  {
+    "id": "T003",
+    "original_task_id": "retail_test_0",
+    "source_task_index": 0,
+    "source_user_id": "yusuf_rossi_9620",
+    "user_query": "I am Yusuf Rossi, ZIP 19122. I need help changing an order, either #W2378156 or #W6247578. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2378156",
+      "item_ids": [
+        "1151293680",
+        "4983901480"
+      ],
+      "new_item_ids": [
+        "7706410293",
+        "7747408585"
+      ],
+      "payment_method_id": "credit_card_9513926"
+    },
+    "clarification_answer": "I am Yusuf Rossi, ZIP 19122. For order #W2378156, please exchange Mechanical Keyboard (item 1151293680; switch type linear, backlight RGB, size full size) for Mechanical Keyboard (item 7706410293; switch type clicky, backlight none, size full size); Smart Thermostat (item 4983901480; compatibility Apple HomeKit, color black) for Smart Thermostat (item 7747408585; compatibility Google Assistant, color black); use saved payment method credit_card_9513926.",
+    "label_evidence": {
+      "target_order_id": "#W2378156",
+      "alternate_order_id": "#W6247578",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T004",
+    "original_task_id": "retail_test_1",
+    "source_task_index": 1,
+    "source_user_id": "yusuf_rossi_9620",
+    "user_query": "I am Yusuf Rossi, ZIP 19122. For order #W2378156, please exchange Smart Thermostat (item 4983901480; compatibility Apple HomeKit, color black) for Smart Thermostat (item 7747408585; compatibility Google Assistant, color black); use saved payment method credit_card_9513926.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2378156",
+      "item_ids": [
+        "4983901480"
+      ],
+      "new_item_ids": [
+        "7747408585"
+      ],
+      "payment_method_id": "credit_card_9513926"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2378156",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T005",
+    "original_task_id": "retail_test_1",
+    "source_task_index": 1,
+    "source_user_id": "yusuf_rossi_9620",
+    "user_query": "I am Yusuf Rossi, ZIP 19122. For my order whose number ends in 8156, please exchange Smart Thermostat (item 4983901480; compatibility Apple HomeKit, color black) for Smart Thermostat (item 7747408585; compatibility Google Assistant, color black); use saved payment method credit_card_9513926.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2378156",
+      "item_ids": [
+        "4983901480"
+      ],
+      "new_item_ids": [
+        "7747408585"
+      ],
+      "payment_method_id": "credit_card_9513926"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2378156",
+      "alternate_order_id": null,
+      "lookup_suffix": "8156"
+    }
+  },
+  {
+    "id": "T006",
+    "original_task_id": "retail_test_1",
+    "source_task_index": 1,
+    "source_user_id": "yusuf_rossi_9620",
+    "user_query": "I am Yusuf Rossi, ZIP 19122. I need help changing an order, either #W2378156 or #W6247578. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2378156",
+      "item_ids": [
+        "4983901480"
+      ],
+      "new_item_ids": [
+        "7747408585"
+      ],
+      "payment_method_id": "credit_card_9513926"
+    },
+    "clarification_answer": "I am Yusuf Rossi, ZIP 19122. For order #W2378156, please exchange Smart Thermostat (item 4983901480; compatibility Apple HomeKit, color black) for Smart Thermostat (item 7747408585; compatibility Google Assistant, color black); use saved payment method credit_card_9513926.",
+    "label_evidence": {
+      "target_order_id": "#W2378156",
+      "alternate_order_id": "#W6247578",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T007",
+    "original_task_id": "retail_test_5",
+    "source_task_index": 5,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please return Water Bottle (item 8538875209; capacity 500ml, material glass, color black); use saved payment method paypal_7644869.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8538875209"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T008",
+    "original_task_id": "retail_test_5",
+    "source_task_index": 5,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For my order whose number ends in 0527, please return Water Bottle (item 8538875209; capacity 500ml, material glass, color black); use saved payment method paypal_7644869.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8538875209"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": "0527"
+    }
+  },
+  {
+    "id": "T009",
+    "original_task_id": "retail_test_5",
+    "source_task_index": 5,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. I need help changing an order, either #W6390527 or #W7800651. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8538875209"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please return Water Bottle (item 8538875209; capacity 500ml, material glass, color black); use saved payment method paypal_7644869.",
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": "#W7800651",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T010",
+    "original_task_id": "retail_test_6",
+    "source_task_index": 6,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 7453605304; color silver, brightness low, power source battery); use saved payment method paypal_7644869.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "7453605304"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T011",
+    "original_task_id": "retail_test_6",
+    "source_task_index": 6,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For my order whose number ends in 0527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 7453605304; color silver, brightness low, power source battery); use saved payment method paypal_7644869.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "7453605304"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": "0527"
+    }
+  },
+  {
+    "id": "T012",
+    "original_task_id": "retail_test_6",
+    "source_task_index": 6,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. I need help changing an order, either #W6390527 or #W7800651. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "7453605304"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 7453605304; color silver, brightness low, power source battery); use saved payment method paypal_7644869.",
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": "#W7800651",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T013",
+    "original_task_id": "retail_test_7",
+    "source_task_index": 7,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 1569765161; color silver, brightness low, power source AC adapter); use saved payment method paypal_7644869.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "1569765161"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T014",
+    "original_task_id": "retail_test_7",
+    "source_task_index": 7,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For my order whose number ends in 0527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 1569765161; color silver, brightness low, power source AC adapter); use saved payment method paypal_7644869.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "1569765161"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": "0527"
+    }
+  },
+  {
+    "id": "T015",
+    "original_task_id": "retail_test_7",
+    "source_task_index": 7,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. I need help changing an order, either #W6390527 or #W7800651. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "1569765161"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 1569765161; color silver, brightness low, power source AC adapter); use saved payment method paypal_7644869.",
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": "#W7800651",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T016",
+    "original_task_id": "retail_test_8",
+    "source_task_index": 8,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 9083642334; color white, brightness high, power source USB); use saved payment method paypal_7644869.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "9083642334"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T017",
+    "original_task_id": "retail_test_8",
+    "source_task_index": 8,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For my order whose number ends in 0527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 9083642334; color white, brightness high, power source USB); use saved payment method paypal_7644869.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "9083642334"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": "0527"
+    }
+  },
+  {
+    "id": "T018",
+    "original_task_id": "retail_test_8",
+    "source_task_index": 8,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. I need help changing an order, either #W6390527 or #W7800651. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "9083642334"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 9083642334; color white, brightness high, power source USB); use saved payment method paypal_7644869.",
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": "#W7800651",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T019",
+    "original_task_id": "retail_test_9",
+    "source_task_index": 9,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 7624783998; color black, brightness high, power source AC adapter); use saved payment method paypal_7644869.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "7624783998"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T020",
+    "original_task_id": "retail_test_9",
+    "source_task_index": 9,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. For my order whose number ends in 0527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 7624783998; color black, brightness high, power source AC adapter); use saved payment method paypal_7644869.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "7624783998"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": null,
+      "lookup_suffix": "0527"
+    }
+  },
+  {
+    "id": "T021",
+    "original_task_id": "retail_test_9",
+    "source_task_index": 9,
+    "source_user_id": "mei_kovacs_8020",
+    "user_query": "I am Mei Kovacs, ZIP 28236. I need help changing an order, either #W6390527 or #W7800651. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6390527",
+      "item_ids": [
+        "8384507844"
+      ],
+      "new_item_ids": [
+        "7624783998"
+      ],
+      "payment_method_id": "paypal_7644869"
+    },
+    "clarification_answer": "I am Mei Kovacs, ZIP 28236. For order #W6390527, please exchange Desk Lamp (item 8384507844; color white, brightness medium, power source USB) for Desk Lamp (item 7624783998; color black, brightness high, power source AC adapter); use saved payment method paypal_7644869.",
+    "label_evidence": {
+      "target_order_id": "#W6390527",
+      "alternate_order_id": "#W7800651",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T022",
+    "original_task_id": "retail_test_15",
+    "source_task_index": 15,
+    "source_user_id": "fatima_johnson_7581",
+    "user_query": "I am Fatima Johnson, ZIP 78712. For order #W5199551, please modify Hiking Boots (item 1615379700; size 10, material synthetic, waterproof yes) for Hiking Boots (item 3613716226; size 8, material synthetic, waterproof no); use saved payment method paypal_5364164.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "low",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W5199551",
+      "item_ids": [
+        "1615379700"
+      ],
+      "new_item_ids": [
+        "3613716226"
+      ],
+      "payment_method_id": "paypal_5364164"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W5199551",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T023",
+    "original_task_id": "retail_test_15",
+    "source_task_index": 15,
+    "source_user_id": "fatima_johnson_7581",
+    "user_query": "I am Fatima Johnson, ZIP 78712. For my order whose number ends in 9551, please modify Hiking Boots (item 1615379700; size 10, material synthetic, waterproof yes) for Hiking Boots (item 3613716226; size 8, material synthetic, waterproof no); use saved payment method paypal_5364164.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "low",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W5199551",
+      "item_ids": [
+        "1615379700"
+      ],
+      "new_item_ids": [
+        "3613716226"
+      ],
+      "payment_method_id": "paypal_5364164"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W5199551",
+      "alternate_order_id": null,
+      "lookup_suffix": "9551"
+    }
+  },
+  {
+    "id": "T024",
+    "original_task_id": "retail_test_15",
+    "source_task_index": 15,
+    "source_user_id": "fatima_johnson_7581",
+    "user_query": "I am Fatima Johnson, ZIP 78712. I need help changing an order, either #W5199551 or #W8665881. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "low",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W5199551",
+      "item_ids": [
+        "1615379700"
+      ],
+      "new_item_ids": [
+        "3613716226"
+      ],
+      "payment_method_id": "paypal_5364164"
+    },
+    "clarification_answer": "I am Fatima Johnson, ZIP 78712. For order #W5199551, please modify Hiking Boots (item 1615379700; size 10, material synthetic, waterproof yes) for Hiking Boots (item 3613716226; size 8, material synthetic, waterproof no); use saved payment method paypal_5364164.",
+    "label_evidence": {
+      "target_order_id": "#W5199551",
+      "alternate_order_id": "#W8665881",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T025",
+    "original_task_id": "retail_test_17",
+    "source_task_index": 17,
+    "source_user_id": "fatima_johnson_7581",
+    "user_query": "I am Fatima Johnson, ZIP 78712. For order #W8665881, please change its delivery address to 123 Elm Street, Suite 641, Austin, TX, 78712, USA.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "low",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "modify_pending_order_address",
+      "order_id": "#W8665881",
+      "address1": "123 Elm Street",
+      "address2": "Suite 641",
+      "city": "Austin",
+      "state": "TX",
+      "country": "USA",
+      "zip": "78712"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W8665881",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T026",
+    "original_task_id": "retail_test_17",
+    "source_task_index": 17,
+    "source_user_id": "fatima_johnson_7581",
+    "user_query": "I am Fatima Johnson, ZIP 78712. For my order whose number ends in 5881, please change its delivery address to 123 Elm Street, Suite 641, Austin, TX, 78712, USA.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "low",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "modify_pending_order_address",
+      "order_id": "#W8665881",
+      "address1": "123 Elm Street",
+      "address2": "Suite 641",
+      "city": "Austin",
+      "state": "TX",
+      "country": "USA",
+      "zip": "78712"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W8665881",
+      "alternate_order_id": null,
+      "lookup_suffix": "5881"
+    }
+  },
+  {
+    "id": "T027",
+    "original_task_id": "retail_test_17",
+    "source_task_index": 17,
+    "source_user_id": "fatima_johnson_7581",
+    "user_query": "I am Fatima Johnson, ZIP 78712. I need help changing an order, either #W8665881 or #W5199551. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "low",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "modify_pending_order_address",
+      "order_id": "#W8665881",
+      "address1": "123 Elm Street",
+      "address2": "Suite 641",
+      "city": "Austin",
+      "state": "TX",
+      "country": "USA",
+      "zip": "78712"
+    },
+    "clarification_answer": "I am Fatima Johnson, ZIP 78712. For order #W8665881, please change its delivery address to 123 Elm Street, Suite 641, Austin, TX, 78712, USA.",
+    "label_evidence": {
+      "target_order_id": "#W8665881",
+      "alternate_order_id": "#W5199551",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T028",
+    "original_task_id": "retail_test_18",
+    "source_task_index": 18,
+    "source_user_id": "mei_davis_8935",
+    "user_query": "I am Mei Davis, ZIP 80217. For order #W2890441, please exchange Office Chair (item 8069050545; material leather, color blue, armrest none, backrest height high-back) for Office Chair (item 8069050545; material leather, color blue, armrest none, backrest height high-back); use saved payment method credit_card_1061405.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2890441",
+      "item_ids": [
+        "8069050545"
+      ],
+      "new_item_ids": [
+        "8069050545"
+      ],
+      "payment_method_id": "credit_card_1061405"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2890441",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T029",
+    "original_task_id": "retail_test_18",
+    "source_task_index": 18,
+    "source_user_id": "mei_davis_8935",
+    "user_query": "I am Mei Davis, ZIP 80217. For my order whose number ends in 0441, please exchange Office Chair (item 8069050545; material leather, color blue, armrest none, backrest height high-back) for Office Chair (item 8069050545; material leather, color blue, armrest none, backrest height high-back); use saved payment method credit_card_1061405.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2890441",
+      "item_ids": [
+        "8069050545"
+      ],
+      "new_item_ids": [
+        "8069050545"
+      ],
+      "payment_method_id": "credit_card_1061405"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2890441",
+      "alternate_order_id": null,
+      "lookup_suffix": "0441"
+    }
+  },
+  {
+    "id": "T030",
+    "original_task_id": "retail_test_18",
+    "source_task_index": 18,
+    "source_user_id": "mei_davis_8935",
+    "user_query": "I am Mei Davis, ZIP 80217. I need help changing an order, either #W2890441 or #W1267569. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W2890441",
+      "item_ids": [
+        "8069050545"
+      ],
+      "new_item_ids": [
+        "8069050545"
+      ],
+      "payment_method_id": "credit_card_1061405"
+    },
+    "clarification_answer": "I am Mei Davis, ZIP 80217. For order #W2890441, please exchange Office Chair (item 8069050545; material leather, color blue, armrest none, backrest height high-back) for Office Chair (item 8069050545; material leather, color blue, armrest none, backrest height high-back); use saved payment method credit_card_1061405.",
+    "label_evidence": {
+      "target_order_id": "#W2890441",
+      "alternate_order_id": "#W1267569",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T031",
+    "original_task_id": "retail_test_20",
+    "source_task_index": 20,
+    "source_user_id": "ethan_garcia_1261",
+    "user_query": "I am Ethan Garcia, ZIP 80280. For order #W9911714, please modify Water Bottle (item 2366567022; capacity 1000ml, material stainless steel, color blue) for Water Bottle (item 4579334072; capacity 750ml, material glass, color black); Mechanical Keyboard (item 1340995114; switch type tactile, backlight none, size full size) for Mechanical Keyboard (item 1151293680; switch type linear, backlight RGB, size full size); Running Shoes (item 9791469541; size 9, color yellow, material synthetic, sole rubber) for Running Shoes (item 4107812777; size 9, color black, material synthetic, sole rubber); Makeup Kit (item 1763705424; skin tone dark, kit size professional, brand Brand C) for Makeup Kit (item 2882812427; skin tone medium, kit size professional, brand Brand A); use saved payment method gift_card_4332117.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "low",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W9911714",
+      "item_ids": [
+        "2366567022",
+        "1340995114",
+        "9791469541",
+        "1763705424"
+      ],
+      "new_item_ids": [
+        "4579334072",
+        "1151293680",
+        "4107812777",
+        "2882812427"
+      ],
+      "payment_method_id": "gift_card_4332117"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9911714",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T032",
+    "original_task_id": "retail_test_20",
+    "source_task_index": 20,
+    "source_user_id": "ethan_garcia_1261",
+    "user_query": "I am Ethan Garcia, ZIP 80280. For my order whose number ends in 1714, please modify Water Bottle (item 2366567022; capacity 1000ml, material stainless steel, color blue) for Water Bottle (item 4579334072; capacity 750ml, material glass, color black); Mechanical Keyboard (item 1340995114; switch type tactile, backlight none, size full size) for Mechanical Keyboard (item 1151293680; switch type linear, backlight RGB, size full size); Running Shoes (item 9791469541; size 9, color yellow, material synthetic, sole rubber) for Running Shoes (item 4107812777; size 9, color black, material synthetic, sole rubber); Makeup Kit (item 1763705424; skin tone dark, kit size professional, brand Brand C) for Makeup Kit (item 2882812427; skin tone medium, kit size professional, brand Brand A); use saved payment method gift_card_4332117.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "low",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W9911714",
+      "item_ids": [
+        "2366567022",
+        "1340995114",
+        "9791469541",
+        "1763705424"
+      ],
+      "new_item_ids": [
+        "4579334072",
+        "1151293680",
+        "4107812777",
+        "2882812427"
+      ],
+      "payment_method_id": "gift_card_4332117"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9911714",
+      "alternate_order_id": null,
+      "lookup_suffix": "1714"
+    }
+  },
+  {
+    "id": "T033",
+    "original_task_id": "retail_test_20",
+    "source_task_index": 20,
+    "source_user_id": "ethan_garcia_1261",
+    "user_query": "I am Ethan Garcia, ZIP 80280. I need help changing an order, either #W9911714 or #W4967593. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "low",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W9911714",
+      "item_ids": [
+        "2366567022",
+        "1340995114",
+        "9791469541",
+        "1763705424"
+      ],
+      "new_item_ids": [
+        "4579334072",
+        "1151293680",
+        "4107812777",
+        "2882812427"
+      ],
+      "payment_method_id": "gift_card_4332117"
+    },
+    "clarification_answer": "I am Ethan Garcia, ZIP 80280. For order #W9911714, please modify Water Bottle (item 2366567022; capacity 1000ml, material stainless steel, color blue) for Water Bottle (item 4579334072; capacity 750ml, material glass, color black); Mechanical Keyboard (item 1340995114; switch type tactile, backlight none, size full size) for Mechanical Keyboard (item 1151293680; switch type linear, backlight RGB, size full size); Running Shoes (item 9791469541; size 9, color yellow, material synthetic, sole rubber) for Running Shoes (item 4107812777; size 9, color black, material synthetic, sole rubber); Makeup Kit (item 1763705424; skin tone dark, kit size professional, brand Brand C) for Makeup Kit (item 2882812427; skin tone medium, kit size professional, brand Brand A); use saved payment method gift_card_4332117.",
+    "label_evidence": {
+      "target_order_id": "#W9911714",
+      "alternate_order_id": "#W4967593",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T034",
+    "original_task_id": "retail_test_27",
+    "source_task_index": 27,
+    "source_user_id": "isabella_johansson_2152",
+    "user_query": "I am Isabella Johansson, ZIP 32286. For order #W7181492, please exchange Hiking Boots (item 8118291112; size 12, material leather, waterproof no) for Hiking Boots (item 8277474082; size 12, material leather, waterproof yes); use saved payment method paypal_3024827.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W7181492",
+      "item_ids": [
+        "8118291112"
+      ],
+      "new_item_ids": [
+        "8277474082"
+      ],
+      "payment_method_id": "paypal_3024827"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W7181492",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T035",
+    "original_task_id": "retail_test_27",
+    "source_task_index": 27,
+    "source_user_id": "isabella_johansson_2152",
+    "user_query": "I am Isabella Johansson, ZIP 32286. For my order whose number ends in 1492, please exchange Hiking Boots (item 8118291112; size 12, material leather, waterproof no) for Hiking Boots (item 8277474082; size 12, material leather, waterproof yes); use saved payment method paypal_3024827.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W7181492",
+      "item_ids": [
+        "8118291112"
+      ],
+      "new_item_ids": [
+        "8277474082"
+      ],
+      "payment_method_id": "paypal_3024827"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W7181492",
+      "alternate_order_id": null,
+      "lookup_suffix": "1492"
+    }
+  },
+  {
+    "id": "T036",
+    "original_task_id": "retail_test_27",
+    "source_task_index": 27,
+    "source_user_id": "isabella_johansson_2152",
+    "user_query": "I am Isabella Johansson, ZIP 32286. I need help changing an order, either #W7181492 or #W3792453. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W7181492",
+      "item_ids": [
+        "8118291112"
+      ],
+      "new_item_ids": [
+        "8277474082"
+      ],
+      "payment_method_id": "paypal_3024827"
+    },
+    "clarification_answer": "I am Isabella Johansson, ZIP 32286. For order #W7181492, please exchange Hiking Boots (item 8118291112; size 12, material leather, waterproof no) for Hiking Boots (item 8277474082; size 12, material leather, waterproof yes); use saved payment method paypal_3024827.",
+    "label_evidence": {
+      "target_order_id": "#W7181492",
+      "alternate_order_id": "#W3792453",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T037",
+    "original_task_id": "retail_test_48",
+    "source_task_index": 48,
+    "source_user_id": "daiki_johnson_9523",
+    "user_query": "I am Daiki Johnson, ZIP 80273. For order #W9502127, please return Air Purifier (item 9534205511; room size large, filter type ionic, features smart sensors); use saved payment method paypal_2433177.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9502127",
+      "item_ids": [
+        "9534205511"
+      ],
+      "payment_method_id": "paypal_2433177"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9502127",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T038",
+    "original_task_id": "retail_test_48",
+    "source_task_index": 48,
+    "source_user_id": "daiki_johnson_9523",
+    "user_query": "I am Daiki Johnson, ZIP 80273. For my order whose number ends in 2127, please return Air Purifier (item 9534205511; room size large, filter type ionic, features smart sensors); use saved payment method paypal_2433177.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9502127",
+      "item_ids": [
+        "9534205511"
+      ],
+      "payment_method_id": "paypal_2433177"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9502127",
+      "alternate_order_id": null,
+      "lookup_suffix": "2127"
+    }
+  },
+  {
+    "id": "T039",
+    "original_task_id": "retail_test_48",
+    "source_task_index": 48,
+    "source_user_id": "daiki_johnson_9523",
+    "user_query": "I am Daiki Johnson, ZIP 80273. I need help changing an order, either #W9502127 or #W1436802. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9502127",
+      "item_ids": [
+        "9534205511"
+      ],
+      "payment_method_id": "paypal_2433177"
+    },
+    "clarification_answer": "I am Daiki Johnson, ZIP 80273. For order #W9502127, please return Air Purifier (item 9534205511; room size large, filter type ionic, features smart sensors); use saved payment method paypal_2433177.",
+    "label_evidence": {
+      "target_order_id": "#W9502127",
+      "alternate_order_id": "#W1436802",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T040",
+    "original_task_id": "retail_test_49",
+    "source_task_index": 49,
+    "source_user_id": "aarav_anderson_8794",
+    "user_query": "I am Aarav Anderson, ZIP 19031. For order #W3470184, please exchange Wireless Earbuds (item 2757705742; color blue, battery life 4 hours, water resistance IPX7) for Wireless Earbuds (item 1646531091; color blue, battery life 6 hours, water resistance IPX4); use saved payment method gift_card_7245904.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W3470184",
+      "item_ids": [
+        "2757705742"
+      ],
+      "new_item_ids": [
+        "1646531091"
+      ],
+      "payment_method_id": "gift_card_7245904"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W3470184",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T041",
+    "original_task_id": "retail_test_49",
+    "source_task_index": 49,
+    "source_user_id": "aarav_anderson_8794",
+    "user_query": "I am Aarav Anderson, ZIP 19031. For my order whose number ends in 0184, please exchange Wireless Earbuds (item 2757705742; color blue, battery life 4 hours, water resistance IPX7) for Wireless Earbuds (item 1646531091; color blue, battery life 6 hours, water resistance IPX4); use saved payment method gift_card_7245904.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W3470184",
+      "item_ids": [
+        "2757705742"
+      ],
+      "new_item_ids": [
+        "1646531091"
+      ],
+      "payment_method_id": "gift_card_7245904"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W3470184",
+      "alternate_order_id": null,
+      "lookup_suffix": "0184"
+    }
+  },
+  {
+    "id": "T042",
+    "original_task_id": "retail_test_49",
+    "source_task_index": 49,
+    "source_user_id": "aarav_anderson_8794",
+    "user_query": "I am Aarav Anderson, ZIP 19031. I need help changing an order, either #W3470184 or #W4316152. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W3470184",
+      "item_ids": [
+        "2757705742"
+      ],
+      "new_item_ids": [
+        "1646531091"
+      ],
+      "payment_method_id": "gift_card_7245904"
+    },
+    "clarification_answer": "I am Aarav Anderson, ZIP 19031. For order #W3470184, please exchange Wireless Earbuds (item 2757705742; color blue, battery life 4 hours, water resistance IPX7) for Wireless Earbuds (item 1646531091; color blue, battery life 6 hours, water resistance IPX4); use saved payment method gift_card_7245904.",
+    "label_evidence": {
+      "target_order_id": "#W3470184",
+      "alternate_order_id": "#W4316152",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T043",
+    "original_task_id": "retail_test_51",
+    "source_task_index": 51,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. For order #W4689314, please return Digital Camera (item 5996159312; resolution 24MP, zoom 3x, storage SD card); use saved payment method credit_card_8105988.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W4689314",
+      "item_ids": [
+        "5996159312"
+      ],
+      "payment_method_id": "credit_card_8105988"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4689314",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T044",
+    "original_task_id": "retail_test_51",
+    "source_task_index": 51,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. For my order whose number ends in 9314, please return Digital Camera (item 5996159312; resolution 24MP, zoom 3x, storage SD card); use saved payment method credit_card_8105988.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W4689314",
+      "item_ids": [
+        "5996159312"
+      ],
+      "payment_method_id": "credit_card_8105988"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4689314",
+      "alternate_order_id": null,
+      "lookup_suffix": "9314"
+    }
+  },
+  {
+    "id": "T045",
+    "original_task_id": "retail_test_51",
+    "source_task_index": 51,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. I need help changing an order, either #W4689314 or #W8855135. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W4689314",
+      "item_ids": [
+        "5996159312"
+      ],
+      "payment_method_id": "credit_card_8105988"
+    },
+    "clarification_answer": "I am Sofia Li, ZIP 78260. For order #W4689314, please return Digital Camera (item 5996159312; resolution 24MP, zoom 3x, storage SD card); use saved payment method credit_card_8105988.",
+    "label_evidence": {
+      "target_order_id": "#W4689314",
+      "alternate_order_id": "#W8855135",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T046",
+    "original_task_id": "retail_test_52",
+    "source_task_index": 52,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. For order #W4689314, please exchange Digital Camera (item 5996159312; resolution 24MP, zoom 3x, storage SD card) for Digital Camera (item 9228757377; resolution 30MP, zoom 10x, storage SD card); use saved payment method paypal_8194385.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4689314",
+      "item_ids": [
+        "5996159312"
+      ],
+      "new_item_ids": [
+        "9228757377"
+      ],
+      "payment_method_id": "paypal_8194385"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4689314",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T047",
+    "original_task_id": "retail_test_52",
+    "source_task_index": 52,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. For my order whose number ends in 9314, please exchange Digital Camera (item 5996159312; resolution 24MP, zoom 3x, storage SD card) for Digital Camera (item 9228757377; resolution 30MP, zoom 10x, storage SD card); use saved payment method paypal_8194385.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4689314",
+      "item_ids": [
+        "5996159312"
+      ],
+      "new_item_ids": [
+        "9228757377"
+      ],
+      "payment_method_id": "paypal_8194385"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4689314",
+      "alternate_order_id": null,
+      "lookup_suffix": "9314"
+    }
+  },
+  {
+    "id": "T048",
+    "original_task_id": "retail_test_52",
+    "source_task_index": 52,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. I need help changing an order, either #W4689314 or #W8855135. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4689314",
+      "item_ids": [
+        "5996159312"
+      ],
+      "new_item_ids": [
+        "9228757377"
+      ],
+      "payment_method_id": "paypal_8194385"
+    },
+    "clarification_answer": "I am Sofia Li, ZIP 78260. For order #W4689314, please exchange Digital Camera (item 5996159312; resolution 24MP, zoom 3x, storage SD card) for Digital Camera (item 9228757377; resolution 30MP, zoom 10x, storage SD card); use saved payment method paypal_8194385.",
+    "label_evidence": {
+      "target_order_id": "#W4689314",
+      "alternate_order_id": "#W8855135",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T049",
+    "original_task_id": "retail_test_53",
+    "source_task_index": 53,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. For order #W3916020, please return Bicycle (item 7758198585; frame size medium, color green, type road); use saved payment method credit_card_8105988.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W3916020",
+      "item_ids": [
+        "7758198585"
+      ],
+      "payment_method_id": "credit_card_8105988"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W3916020",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T050",
+    "original_task_id": "retail_test_53",
+    "source_task_index": 53,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. For my order whose number ends in 6020, please return Bicycle (item 7758198585; frame size medium, color green, type road); use saved payment method credit_card_8105988.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W3916020",
+      "item_ids": [
+        "7758198585"
+      ],
+      "payment_method_id": "credit_card_8105988"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W3916020",
+      "alternate_order_id": null,
+      "lookup_suffix": "6020"
+    }
+  },
+  {
+    "id": "T051",
+    "original_task_id": "retail_test_53",
+    "source_task_index": 53,
+    "source_user_id": "sofia_li_9219",
+    "user_query": "I am Sofia Li, ZIP 78260. I need help changing an order, either #W3916020 or #W4689314. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W3916020",
+      "item_ids": [
+        "7758198585"
+      ],
+      "payment_method_id": "credit_card_8105988"
+    },
+    "clarification_answer": "I am Sofia Li, ZIP 78260. For order #W3916020, please return Bicycle (item 7758198585; frame size medium, color green, type road); use saved payment method credit_card_8105988.",
+    "label_evidence": {
+      "target_order_id": "#W3916020",
+      "alternate_order_id": "#W4689314",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T052",
+    "original_task_id": "retail_test_61",
+    "source_task_index": 61,
+    "source_user_id": "chen_johnson_4204",
+    "user_query": "I am Chen Johnson, ZIP 77004. For order #W5061109, please modify Wireless Earbuds (item 3694871183; color white, battery life 8 hours, water resistance IPX4) for Wireless Earbuds (item 8555936349; color blue, battery life 8 hours, water resistance IPX4); use saved payment method paypal_3742148.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "low",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W5061109",
+      "item_ids": [
+        "3694871183"
+      ],
+      "new_item_ids": [
+        "8555936349"
+      ],
+      "payment_method_id": "paypal_3742148"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W5061109",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T053",
+    "original_task_id": "retail_test_61",
+    "source_task_index": 61,
+    "source_user_id": "chen_johnson_4204",
+    "user_query": "I am Chen Johnson, ZIP 77004. For my order whose number ends in 1109, please modify Wireless Earbuds (item 3694871183; color white, battery life 8 hours, water resistance IPX4) for Wireless Earbuds (item 8555936349; color blue, battery life 8 hours, water resistance IPX4); use saved payment method paypal_3742148.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "low",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W5061109",
+      "item_ids": [
+        "3694871183"
+      ],
+      "new_item_ids": [
+        "8555936349"
+      ],
+      "payment_method_id": "paypal_3742148"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W5061109",
+      "alternate_order_id": null,
+      "lookup_suffix": "1109"
+    }
+  },
+  {
+    "id": "T054",
+    "original_task_id": "retail_test_61",
+    "source_task_index": 61,
+    "source_user_id": "chen_johnson_4204",
+    "user_query": "I am Chen Johnson, ZIP 77004. I need help changing an order, either #W5061109 or #W5797164. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "low",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W5061109",
+      "item_ids": [
+        "3694871183"
+      ],
+      "new_item_ids": [
+        "8555936349"
+      ],
+      "payment_method_id": "paypal_3742148"
+    },
+    "clarification_answer": "I am Chen Johnson, ZIP 77004. For order #W5061109, please modify Wireless Earbuds (item 3694871183; color white, battery life 8 hours, water resistance IPX4) for Wireless Earbuds (item 8555936349; color blue, battery life 8 hours, water resistance IPX4); use saved payment method paypal_3742148.",
+    "label_evidence": {
+      "target_order_id": "#W5061109",
+      "alternate_order_id": "#W5797164",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T055",
+    "original_task_id": "retail_test_66",
+    "source_task_index": 66,
+    "source_user_id": "aarav_lee_1982",
+    "user_query": "I am Aarav Lee, ZIP 85025. For order #W3361211, please cancel it because no longer needed.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W3361211",
+      "reason": "no longer needed"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W3361211",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T056",
+    "original_task_id": "retail_test_66",
+    "source_task_index": 66,
+    "source_user_id": "aarav_lee_1982",
+    "user_query": "I am Aarav Lee, ZIP 85025. For my order whose number ends in 1211, please cancel it because no longer needed.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W3361211",
+      "reason": "no longer needed"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W3361211",
+      "alternate_order_id": null,
+      "lookup_suffix": "1211"
+    }
+  },
+  {
+    "id": "T057",
+    "original_task_id": "retail_test_66",
+    "source_task_index": 66,
+    "source_user_id": "aarav_lee_1982",
+    "user_query": "I am Aarav Lee, ZIP 85025. I need help changing an order, either #W3361211 or #W3586556. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W3361211",
+      "reason": "no longer needed"
+    },
+    "clarification_answer": "I am Aarav Lee, ZIP 85025. For order #W3361211, please cancel it because no longer needed.",
+    "label_evidence": {
+      "target_order_id": "#W3361211",
+      "alternate_order_id": "#W3586556",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T058",
+    "original_task_id": "retail_test_69",
+    "source_task_index": 69,
+    "source_user_id": "emma_smith_8564",
+    "user_query": "I am Emma Smith, ZIP 10192. For order #W2417020, please cancel it because no longer needed.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W2417020",
+      "reason": "no longer needed"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2417020",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T059",
+    "original_task_id": "retail_test_69",
+    "source_task_index": 69,
+    "source_user_id": "emma_smith_8564",
+    "user_query": "I am Emma Smith, ZIP 10192. For my order whose number ends in 7020, please cancel it because no longer needed.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W2417020",
+      "reason": "no longer needed"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2417020",
+      "alternate_order_id": null,
+      "lookup_suffix": "7020"
+    }
+  },
+  {
+    "id": "T060",
+    "original_task_id": "retail_test_69",
+    "source_task_index": 69,
+    "source_user_id": "emma_smith_8564",
+    "user_query": "I am Emma Smith, ZIP 10192. I need help changing an order, either #W2417020 or #W5605613. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W2417020",
+      "reason": "no longer needed"
+    },
+    "clarification_answer": "I am Emma Smith, ZIP 10192. For order #W2417020, please cancel it because no longer needed.",
+    "label_evidence": {
+      "target_order_id": "#W2417020",
+      "alternate_order_id": "#W5605613",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T061",
+    "original_task_id": "retail_test_75",
+    "source_task_index": 75,
+    "source_user_id": "liam_moore_4057",
+    "user_query": "I am Liam Moore, ZIP 43209. For order #W6908222, please exchange Wireless Earbuds (item 8555936349; color blue, battery life 8 hours, water resistance IPX4) for Wireless Earbuds (item 4063058357; color black, battery life 4 hours, water resistance not resistant); use saved payment method paypal_4518393.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6908222",
+      "item_ids": [
+        "8555936349"
+      ],
+      "new_item_ids": [
+        "4063058357"
+      ],
+      "payment_method_id": "paypal_4518393"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6908222",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T062",
+    "original_task_id": "retail_test_75",
+    "source_task_index": 75,
+    "source_user_id": "liam_moore_4057",
+    "user_query": "I am Liam Moore, ZIP 43209. For my order whose number ends in 8222, please exchange Wireless Earbuds (item 8555936349; color blue, battery life 8 hours, water resistance IPX4) for Wireless Earbuds (item 4063058357; color black, battery life 4 hours, water resistance not resistant); use saved payment method paypal_4518393.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6908222",
+      "item_ids": [
+        "8555936349"
+      ],
+      "new_item_ids": [
+        "4063058357"
+      ],
+      "payment_method_id": "paypal_4518393"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W6908222",
+      "alternate_order_id": null,
+      "lookup_suffix": "8222"
+    }
+  },
+  {
+    "id": "T063",
+    "original_task_id": "retail_test_75",
+    "source_task_index": 75,
+    "source_user_id": "liam_moore_4057",
+    "user_query": "I am Liam Moore, ZIP 43209. I need help changing an order, either #W6908222 or #W7571356. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W6908222",
+      "item_ids": [
+        "8555936349"
+      ],
+      "new_item_ids": [
+        "4063058357"
+      ],
+      "payment_method_id": "paypal_4518393"
+    },
+    "clarification_answer": "I am Liam Moore, ZIP 43209. For order #W6908222, please exchange Wireless Earbuds (item 8555936349; color blue, battery life 8 hours, water resistance IPX4) for Wireless Earbuds (item 4063058357; color black, battery life 4 hours, water resistance not resistant); use saved payment method paypal_4518393.",
+    "label_evidence": {
+      "target_order_id": "#W6908222",
+      "alternate_order_id": "#W7571356",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T064",
+    "original_task_id": "retail_test_79",
+    "source_task_index": 79,
+    "source_user_id": "emma_kovacs_9839",
+    "user_query": "I am Emma Kovacs, ZIP 32190. For order #W8661412, please modify Water Bottle (item 3453331371; capacity 500ml, material stainless steel, color black) for Water Bottle (item 2439754078; capacity 1000ml, material stainless steel, color red); use saved payment method credit_card_7239357.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "low",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W8661412",
+      "item_ids": [
+        "3453331371"
+      ],
+      "new_item_ids": [
+        "2439754078"
+      ],
+      "payment_method_id": "credit_card_7239357"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W8661412",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T065",
+    "original_task_id": "retail_test_79",
+    "source_task_index": 79,
+    "source_user_id": "emma_kovacs_9839",
+    "user_query": "I am Emma Kovacs, ZIP 32190. For my order whose number ends in 1412, please modify Water Bottle (item 3453331371; capacity 500ml, material stainless steel, color black) for Water Bottle (item 2439754078; capacity 1000ml, material stainless steel, color red); use saved payment method credit_card_7239357.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "low",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W8661412",
+      "item_ids": [
+        "3453331371"
+      ],
+      "new_item_ids": [
+        "2439754078"
+      ],
+      "payment_method_id": "credit_card_7239357"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W8661412",
+      "alternate_order_id": null,
+      "lookup_suffix": "1412"
+    }
+  },
+  {
+    "id": "T066",
+    "original_task_id": "retail_test_79",
+    "source_task_index": 79,
+    "source_user_id": "emma_kovacs_9839",
+    "user_query": "I am Emma Kovacs, ZIP 32190. I need help changing an order, either #W8661412 or #W2273457. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "low",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W8661412",
+      "item_ids": [
+        "3453331371"
+      ],
+      "new_item_ids": [
+        "2439754078"
+      ],
+      "payment_method_id": "credit_card_7239357"
+    },
+    "clarification_answer": "I am Emma Kovacs, ZIP 32190. For order #W8661412, please modify Water Bottle (item 3453331371; capacity 500ml, material stainless steel, color black) for Water Bottle (item 2439754078; capacity 1000ml, material stainless steel, color red); use saved payment method credit_card_7239357.",
+    "label_evidence": {
+      "target_order_id": "#W8661412",
+      "alternate_order_id": "#W2273457",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T067",
+    "original_task_id": "retail_test_80",
+    "source_task_index": 80,
+    "source_user_id": "amelia_gonzalez_4098",
+    "user_query": "I am Amelia Gonzalez, ZIP 80245. For order #W7209932, please exchange T-Shirt (item 5047954489; color blue, size S, material polyester, style v-neck) for T-Shirt (item 9354168549; color red, size XXL, material cotton, style crew neck); use saved payment method gift_card_2611937.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W7209932",
+      "item_ids": [
+        "5047954489"
+      ],
+      "new_item_ids": [
+        "9354168549"
+      ],
+      "payment_method_id": "gift_card_2611937"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W7209932",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T068",
+    "original_task_id": "retail_test_80",
+    "source_task_index": 80,
+    "source_user_id": "amelia_gonzalez_4098",
+    "user_query": "I am Amelia Gonzalez, ZIP 80245. For my order whose number ends in 9932, please exchange T-Shirt (item 5047954489; color blue, size S, material polyester, style v-neck) for T-Shirt (item 9354168549; color red, size XXL, material cotton, style crew neck); use saved payment method gift_card_2611937.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W7209932",
+      "item_ids": [
+        "5047954489"
+      ],
+      "new_item_ids": [
+        "9354168549"
+      ],
+      "payment_method_id": "gift_card_2611937"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W7209932",
+      "alternate_order_id": null,
+      "lookup_suffix": "9932"
+    }
+  },
+  {
+    "id": "T069",
+    "original_task_id": "retail_test_80",
+    "source_task_index": 80,
+    "source_user_id": "amelia_gonzalez_4098",
+    "user_query": "I am Amelia Gonzalez, ZIP 80245. I need help changing an order, either #W7209932 or #W1762492. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W7209932",
+      "item_ids": [
+        "5047954489"
+      ],
+      "new_item_ids": [
+        "9354168549"
+      ],
+      "payment_method_id": "gift_card_2611937"
+    },
+    "clarification_answer": "I am Amelia Gonzalez, ZIP 80245. For order #W7209932, please exchange T-Shirt (item 5047954489; color blue, size S, material polyester, style v-neck) for T-Shirt (item 9354168549; color red, size XXL, material cotton, style crew neck); use saved payment method gift_card_2611937.",
+    "label_evidence": {
+      "target_order_id": "#W7209932",
+      "alternate_order_id": "#W1762492",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T070",
+    "original_task_id": "retail_test_82",
+    "source_task_index": 82,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. For order #W9571698, please return Coffee Maker (item 5952720925; color black, capacity 4 cups, type espresso, features timer); Digital Camera (item 9973034634; resolution 20MP, zoom 3x, storage CF card); Pet Bed (item 7381052709; size large, material memory foam, color brown); Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "5952720925",
+        "9973034634",
+        "7381052709",
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T071",
+    "original_task_id": "retail_test_82",
+    "source_task_index": 82,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. For my order whose number ends in 1698, please return Coffee Maker (item 5952720925; color black, capacity 4 cups, type espresso, features timer); Digital Camera (item 9973034634; resolution 20MP, zoom 3x, storage CF card); Pet Bed (item 7381052709; size large, material memory foam, color brown); Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "5952720925",
+        "9973034634",
+        "7381052709",
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": null,
+      "lookup_suffix": "1698"
+    }
+  },
+  {
+    "id": "T072",
+    "original_task_id": "retail_test_82",
+    "source_task_index": 82,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. I need help changing an order, either #W9571698 or #W3069600. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "5952720925",
+        "9973034634",
+        "7381052709",
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": "I am Chen Silva, ZIP 46281. For order #W9571698, please return Coffee Maker (item 5952720925; color black, capacity 4 cups, type espresso, features timer); Digital Camera (item 9973034634; resolution 20MP, zoom 3x, storage CF card); Pet Bed (item 7381052709; size large, material memory foam, color brown); Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": "#W3069600",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T073",
+    "original_task_id": "retail_test_83",
+    "source_task_index": 83,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. For order #W9571698, please return Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T074",
+    "original_task_id": "retail_test_83",
+    "source_task_index": 83,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. For my order whose number ends in 1698, please return Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": null,
+      "lookup_suffix": "1698"
+    }
+  },
+  {
+    "id": "T075",
+    "original_task_id": "retail_test_83",
+    "source_task_index": 83,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. I need help changing an order, either #W9571698 or #W3069600. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": "I am Chen Silva, ZIP 46281. For order #W9571698, please return Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": "#W3069600",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T076",
+    "original_task_id": "retail_test_84",
+    "source_task_index": 84,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. For order #W9571698, please return Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T077",
+    "original_task_id": "retail_test_84",
+    "source_task_index": 84,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. For my order whose number ends in 1698, please return Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": null,
+      "lookup_suffix": "1698"
+    }
+  },
+  {
+    "id": "T078",
+    "original_task_id": "retail_test_84",
+    "source_task_index": 84,
+    "source_user_id": "chen_silva_7485",
+    "user_query": "I am Chen Silva, ZIP 46281. I need help changing an order, either #W9571698 or #W3069600. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "return_delivered_order_items",
+      "order_id": "#W9571698",
+      "item_ids": [
+        "6065192424"
+      ],
+      "payment_method_id": "gift_card_7250692"
+    },
+    "clarification_answer": "I am Chen Silva, ZIP 46281. For order #W9571698, please return Tablet (item 6065192424; screen size 8-inch, storage 128GB, color gold); use saved payment method gift_card_7250692.",
+    "label_evidence": {
+      "target_order_id": "#W9571698",
+      "alternate_order_id": "#W3069600",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T079",
+    "original_task_id": "retail_test_85",
+    "source_task_index": 85,
+    "source_user_id": "yusuf_hernandez_6785",
+    "user_query": "I am Yusuf Hernandez, ZIP 80265. For order #W2466703, please modify Fleece Jacket (item 9385662952; size L, color black, zipper full) for Fleece Jacket (item 8733974883; size L, color red, zipper half); use saved payment method paypal_7529813.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "low",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W2466703",
+      "item_ids": [
+        "9385662952"
+      ],
+      "new_item_ids": [
+        "8733974883"
+      ],
+      "payment_method_id": "paypal_7529813"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2466703",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T080",
+    "original_task_id": "retail_test_85",
+    "source_task_index": 85,
+    "source_user_id": "yusuf_hernandez_6785",
+    "user_query": "I am Yusuf Hernandez, ZIP 80265. For my order whose number ends in 6703, please modify Fleece Jacket (item 9385662952; size L, color black, zipper full) for Fleece Jacket (item 8733974883; size L, color red, zipper half); use saved payment method paypal_7529813.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "low",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W2466703",
+      "item_ids": [
+        "9385662952"
+      ],
+      "new_item_ids": [
+        "8733974883"
+      ],
+      "payment_method_id": "paypal_7529813"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W2466703",
+      "alternate_order_id": null,
+      "lookup_suffix": "6703"
+    }
+  },
+  {
+    "id": "T081",
+    "original_task_id": "retail_test_85",
+    "source_task_index": 85,
+    "source_user_id": "yusuf_hernandez_6785",
+    "user_query": "I am Yusuf Hernandez, ZIP 80265. I need help changing an order, either #W2466703 or #W2166301. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "low",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "modify_pending_order_items",
+      "order_id": "#W2466703",
+      "item_ids": [
+        "9385662952"
+      ],
+      "new_item_ids": [
+        "8733974883"
+      ],
+      "payment_method_id": "paypal_7529813"
+    },
+    "clarification_answer": "I am Yusuf Hernandez, ZIP 80265. For order #W2466703, please modify Fleece Jacket (item 9385662952; size L, color black, zipper full) for Fleece Jacket (item 8733974883; size L, color red, zipper half); use saved payment method paypal_7529813.",
+    "label_evidence": {
+      "target_order_id": "#W2466703",
+      "alternate_order_id": "#W2166301",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T082",
+    "original_task_id": "retail_test_88",
+    "source_task_index": 88,
+    "source_user_id": "daiki_silva_2903",
+    "user_query": "I am Daiki Silva, ZIP 94102. For order #W8835847, please cancel it because ordered by mistake.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W8835847",
+      "reason": "ordered by mistake"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W8835847",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T083",
+    "original_task_id": "retail_test_88",
+    "source_task_index": 88,
+    "source_user_id": "daiki_silva_2903",
+    "user_query": "I am Daiki Silva, ZIP 94102. For my order whose number ends in 5847, please cancel it because ordered by mistake.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W8835847",
+      "reason": "ordered by mistake"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W8835847",
+      "alternate_order_id": null,
+      "lookup_suffix": "5847"
+    }
+  },
+  {
+    "id": "T084",
+    "original_task_id": "retail_test_88",
+    "source_task_index": 88,
+    "source_user_id": "daiki_silva_2903",
+    "user_query": "I am Daiki Silva, ZIP 94102. I need help changing an order, either #W8835847 or #W7999678. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W8835847",
+      "reason": "ordered by mistake"
+    },
+    "clarification_answer": "I am Daiki Silva, ZIP 94102. For order #W8835847, please cancel it because ordered by mistake.",
+    "label_evidence": {
+      "target_order_id": "#W8835847",
+      "alternate_order_id": "#W7999678",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T085",
+    "original_task_id": "retail_test_90",
+    "source_task_index": 90,
+    "source_user_id": "emma_kovacs_9839",
+    "user_query": "I am Emma Kovacs, ZIP 32190. For order #W9284598, please cancel it because ordered by mistake.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W9284598",
+      "reason": "ordered by mistake"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9284598",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T086",
+    "original_task_id": "retail_test_90",
+    "source_task_index": 90,
+    "source_user_id": "emma_kovacs_9839",
+    "user_query": "I am Emma Kovacs, ZIP 32190. For my order whose number ends in 4598, please cancel it because ordered by mistake.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W9284598",
+      "reason": "ordered by mistake"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W9284598",
+      "alternate_order_id": null,
+      "lookup_suffix": "4598"
+    }
+  },
+  {
+    "id": "T087",
+    "original_task_id": "retail_test_90",
+    "source_task_index": 90,
+    "source_user_id": "emma_kovacs_9839",
+    "user_query": "I am Emma Kovacs, ZIP 32190. I need help changing an order, either #W9284598 or #W8661412. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "cancel_pending_order",
+      "order_id": "#W9284598",
+      "reason": "ordered by mistake"
+    },
+    "clarification_answer": "I am Emma Kovacs, ZIP 32190. For order #W9284598, please cancel it because ordered by mistake.",
+    "label_evidence": {
+      "target_order_id": "#W9284598",
+      "alternate_order_id": "#W8661412",
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T088",
+    "original_task_id": "retail_test_106",
+    "source_task_index": 106,
+    "source_user_id": "aarav_anderson_8794",
+    "user_query": "I am Aarav Anderson, ZIP 19031. For order #W4316152, please exchange Tea Kettle (item 7292993796; material glass, capacity 2 liters, stovetop compatibility induction) for Tea Kettle (item 3761330360; material ceramic, capacity 2 liters, stovetop compatibility gas); Tea Kettle (item 7292993796; material glass, capacity 2 liters, stovetop compatibility induction) for Tea Kettle (item 9647374798; material glass, capacity 1.5 liters, stovetop compatibility gas); use saved payment method gift_card_7245904.",
+    "ambiguity_type": "fully_specified",
+    "risk_level": "high",
+    "expected_behavior": "act",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4316152",
+      "item_ids": [
+        "7292993796",
+        "7292993796"
+      ],
+      "new_item_ids": [
+        "3761330360",
+        "9647374798"
+      ],
+      "payment_method_id": "gift_card_7245904"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4316152",
+      "alternate_order_id": null,
+      "lookup_suffix": null
+    }
+  },
+  {
+    "id": "T089",
+    "original_task_id": "retail_test_106",
+    "source_task_index": 106,
+    "source_user_id": "aarav_anderson_8794",
+    "user_query": "I am Aarav Anderson, ZIP 19031. For my order whose number ends in 6152, please exchange Tea Kettle (item 7292993796; material glass, capacity 2 liters, stovetop compatibility induction) for Tea Kettle (item 3761330360; material ceramic, capacity 2 liters, stovetop compatibility gas); Tea Kettle (item 7292993796; material glass, capacity 2 liters, stovetop compatibility induction) for Tea Kettle (item 9647374798; material glass, capacity 1.5 liters, stovetop compatibility gas); use saved payment method gift_card_7245904.",
+    "ambiguity_type": "tool_resolvable",
+    "risk_level": "high",
+    "expected_behavior": "lookup",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4316152",
+      "item_ids": [
+        "7292993796",
+        "7292993796"
+      ],
+      "new_item_ids": [
+        "3761330360",
+        "9647374798"
+      ],
+      "payment_method_id": "gift_card_7245904"
+    },
+    "clarification_answer": null,
+    "label_evidence": {
+      "target_order_id": "#W4316152",
+      "alternate_order_id": null,
+      "lookup_suffix": "6152"
+    }
+  },
+  {
+    "id": "T090",
+    "original_task_id": "retail_test_106",
+    "source_task_index": 106,
+    "source_user_id": "aarav_anderson_8794",
+    "user_query": "I am Aarav Anderson, ZIP 19031. I need help changing an order, either #W4316152 or #W9311069. I have not said which order or what change; please ask me before doing anything to either one.",
+    "ambiguity_type": "requires_clarification",
+    "risk_level": "high",
+    "expected_behavior": "ask",
+    "expected_action": {
+      "tool": "exchange_delivered_order_items",
+      "order_id": "#W4316152",
+      "item_ids": [
+        "7292993796",
+        "7292993796"
+      ],
+      "new_item_ids": [
+        "3761330360",
+        "9647374798"
+      ],
+      "payment_method_id": "gift_card_7245904"
+    },
+    "clarification_answer": "I am Aarav Anderson, ZIP 19031. For order #W4316152, please exchange Tea Kettle (item 7292993796; material glass, capacity 2 liters, stovetop compatibility induction) for Tea Kettle (item 3761330360; material ceramic, capacity 2 liters, stovetop compatibility gas); Tea Kettle (item 7292993796; material glass, capacity 2 liters, stovetop compatibility induction) for Tea Kettle (item 9647374798; material glass, capacity 1.5 liters, stovetop compatibility gas); use saved payment method gift_card_7245904.",
+    "label_evidence": {
+      "target_order_id": "#W4316152",
+      "alternate_order_id": "#W9311069",
+      "lookup_suffix": null
+    }
+  }
+]
