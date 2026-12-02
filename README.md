@@ -1,35 +1,35 @@
-# Clarification decisions in τ-bench retail
+# When should a retail agent ask a question?
 
-Nithyaa's dataset and evaluation component for the project proposal. The project uses the original [τ-bench](https://github.com/sierra-research/tau-bench) retail environment and its database-state reward, with controlled user-query variants. The source checkout used to generate the files is commit `59a200c6d575d595120f1cb70fea53cef0632f6b`.
+This is Nithyaa's part of the LLM project. It uses the [τ-bench retail tasks](https://github.com/sierra-research/tau-bench) to test when an agent should act, look up missing information, or ask the user.
 
-## Contents
+## Files
 
-- `data/test.json`: 90 evaluation cases, 30 of each ambiguity class.
-- `data/calibration.json`: 15 separate cases, five of each class. Source users are disjoint from the test set.
-- `dataset.py`: deterministic generation and label validation.
-- `simulator.py`: deterministic responses for user clarification and confirmation.
-- `evaluate.py`: episode runner using τ-bench's tools, database, and success criterion.
-- `metrics.py`: task success, unnecessary questions, wrong actions, irreversible errors, user turns, and clarification rates; aggregation by any grouping key.
-- `report/nithyaa_sections.md`: literature review and draft report sections.
+- `data/test.json`: 90 examples (30 in each category).
+- `data/calibration.json`: 15 separate examples (5 in each category). The calibration and test sets use different customers.
+- `dataset.py`: builds the examples and checks the labels.
+- `simulator.py`: gives a fixed answer when the agent asks the user.
+- `evaluate.py`: runs an agent with the τ-bench tools and checks task success.
+- `metrics.py`: calculates the six metrics in the proposal.
+- `report/nithyaa_sections.md`: draft report writing.
 
-## Setup and checks
+## Setup
 
-Use Python 3.11 or newer. Clone the pinned source and install it in a virtual environment:
+Use Python 3.11 or newer. The dataset was made with τ-bench commit `59a200c6d575d595120f1cb70fea53cef0632f6b`.
 
 ```sh
 git clone https://github.com/sierra-research/tau-bench.git ../tau-bench
 git -C ../tau-bench checkout 59a200c6d575d595120f1cb70fea53cef0632f6b
 python3.11 -m venv .venv
 .venv/bin/pip install -e ../tau-bench
-.venv/bin/python dataset.py generate --tau-root ../tau-bench
-.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python dataset.py validate
+.venv/bin/python -m unittest discover -s tests
 ```
 
-`dataset.py validate` checks the committed JSON counts and labels without the upstream checkout. `generate` additionally verifies each expected action against the pinned tasks and each lookup suffix against the user's orders.
+To rebuild the JSON files, run `.venv/bin/python dataset.py generate --tau-root ../tau-bench`.
 
-## Policy integration
+## Using a policy
 
-Call `run_dataset(instances, policy, model)` from `evaluate.py`. A policy exposes `decide(messages, tools, model)`. It returns one of:
+`evaluate.run_dataset(instances, policy, model)` expects the policy to have `decide(messages, tools, model)`. Each decision is a dictionary, for example:
 
 ```python
 {"type": "lookup", "tool": "get_user_details", "arguments": {"user_id": "..."}}
@@ -39,8 +39,6 @@ Call `run_dataset(instances, policy, model)` from `evaluate.py`. A policy expose
 {"type": "done"}
 ```
 
-The agent receives only `user_query`, messages, tool responses, and tool definitions. Keep `expected_action`, `expected_behavior`, `clarification_answer`, and `label_evidence` in the evaluator; never place full JSON instances in the policy prompt. A `confirmation` request is a user turn but is not counted as a clarification. The simulator answers it affirmatively.
+Only give the policy the messages and tool information. The expected action, labels, and clarification answer are for grading and should stay hidden. A confirmation counts as a user turn, but it is not a clarification question.
 
-The generated queries specify item IDs and saved payment-method IDs where the source write action requires them. This makes the source goal unambiguous and machine-checkable but less natural than the original conversation. Each case is an adapted research stimulus, not a verbatim τ-bench task. The `requires_clarification` prompt deliberately withholds both target order and operation; its first answer supplies the complete intended request. This is a controlled but easy ambiguity type. Human review and more natural paraphrases are recommended before drawing broad conclusions.
-
-No model experiments have been run in this repository; numerical result sections remain pending Sharada's policies and models.
+The examples are controlled versions of the original tasks. Some include item and payment IDs so the expected action is clear. The ambiguous examples leave out both the order choice and the requested change, so they test a fairly obvious kind of ambiguity. We have not run the model experiments yet; those need Sharada's policies and models.

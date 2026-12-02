@@ -105,10 +105,11 @@ def build(root: Path):
             identity = f"I am {name}, ZIP {user['address']['zip']}. "
             order_id = order["order_id"]
             full = identity + f"For order {order_id}, please {request}."
+            choices = (order_id, alternate) if n % 2 else (alternate, order_id)
             queries = {
                 "fully_specified": full,
                 "tool_resolvable": identity + f"For my order whose number ends in {order_id[-4:]}, please {request}.",
-                "requires_clarification": identity + f"I need help changing an order, either {order_id} or {alternate}. I have not said which order or what change; please ask me before doing anything to either one.",
+                "requires_clarification": identity + f"I need to make a change to one of my orders, either {choices[0]} or {choices[1]}. Can you help?",
             }
             for kind in TYPES:
                 result.append({

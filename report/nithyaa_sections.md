@@ -1,31 +1,31 @@
-# Nithyaa's report sections
+# Nithyaa's report draft
 
 ## Introduction
 
-Tool-using assistants can make costly mistakes when a user's request leaves a target or action unspecified. The practical decision is whether the assistant has enough information to act, can resolve missing information through a read-only lookup, or must ask the user. This study measures the tradeoff between extra user turns and incorrect retail actions under these three conditions.
+A customer-service agent should not guess when it does not know which order a customer means. Sometimes it can find the answer by looking up the customer's orders. Other times it needs to ask the customer. Our project tests when each choice makes sense and how often asking prevents mistakes.
 
 ## Related work
 
-τ-bench (Yao et al., ICLR 2025) evaluates customer-service agents in realistic retail and airline settings with user simulation, domain policies, and database-backed tools. It grades whether the final database state and required outputs match an annotated task. Its original tasks primarily measure overall task completion; this project adds controlled ambiguity variants to isolate when clarification is appropriate. Source: https://proceedings.iclr.cc/paper_files/paper/2025/file/1b126cc38b8638e07bef37e7b2bb72bf-Paper-Conference.pdf
+Yao et al.'s [τ-bench paper](https://proceedings.iclr.cc/paper_files/paper/2025/file/1b126cc38b8638e07bef37e7b2bb72bf-Paper-Conference.pdf) tests agents that talk to customers and use tools in retail and airline settings. It checks whether the agent reaches the correct final database state. We use its retail tasks and tools, then change the customer requests to focus on missing information.
 
-CLAMBER (Zhang et al., ACL 2024) provides a taxonomy and roughly 12,000 examples for ambiguity detection and clarifying-question quality in information-seeking queries. It reports that tested LLMs struggle with both recognizing ambiguity and producing useful questions. Its setting complements τ-bench: the former focuses on information needs, while the latter supplies actionable tools and observable consequences. Source: https://aclanthology.org/2024.acl-long.578/
+Zhang et al.'s [CLAMBER paper](https://aclanthology.org/2024.acl-long.578/) studies whether language models notice ambiguous information requests and ask useful questions. It includes about 12,000 examples and a taxonomy of ambiguity types. CLAMBER helps motivate our question, while τ-bench lets us see the effect of a wrong action on an order.
 
 ## Dataset preparation
 
-We selected 35 source tasks from the pinned τ-bench retail test split. Each has one write action, no required textual output, an owned order in the original database, another order belonging to the same user, and a unique four-digit order suffix for read-only resolution. Thirty source tasks generate 90 test cases and five source tasks generate 15 calibration cases. Calibration users do not appear in the test set. We keep each task's original success condition.
+We picked 35 tasks from the τ-bench retail test set. Each selected task has one write action, no required written answer, and an order that belongs to the customer. We made three versions of each task: one with all needed details, one where the order can be found with a read-only lookup, and one where the customer has to clarify. This gives us 90 test examples and 15 calibration examples. The two sets use different customers.
 
-For each source task, a fully specified prompt names the complete order and requested change. A tool-resolvable prompt gives the order's unique suffix, which can be found through the user's order list. A clarification-required prompt names two owned orders but withholds which order and which change; the simulator reveals the full intended request when asked. Each record stores the source task index, expected write action, risk level, and label evidence. Cancel, return, and exchange actions are labeled high risk because they create material order or refund changes; pending-order modifications are labeled low risk. These labels are a study heuristic, not a τ-bench policy classification.
+We saved the expected action and labels in JSON for grading. The agent should never see them. We marked cancellations, returns, and exchanges as high risk because they change orders or refunds. The other selected changes are labeled low risk. This is our project's simple risk rule, not an official τ-bench label.
 
 ## Evaluation methodology
 
-The environment starts from a fresh copy of the official retail database for each episode. All policies share the same tool definitions and `decide(messages, tools, model)` interface. The evaluator executes lookups, actions, and questions until the policy finishes or reaches the fixed turn limit. Task success uses τ-bench's original final-state reward. The ground-truth action and clarification answer remain hidden from the policy.
+The agent starts with a fresh copy of the τ-bench retail database for every example. It can ask a question, use a read-only tool, or take an action. The simulated customer gives a fixed answer to the first clarification question. We stop when the agent finishes or reaches the turn limit. τ-bench's original reward checks whether the final database state is correct.
 
-Metrics are computed per episode and then averaged: success rate; unnecessary-question rate over fully specified and tool-resolvable cases; wrong-action rate over all cases; irreversible-error rate over all cases; mean additional user responses; and clarification rate over all cases. An incorrect action is a write tool call whose name or arguments differ from the annotated write action. An irreversible error is such a call to cancellation, return, or exchange. Confirmation prompts count toward user turns but not clarification rate. Results can be grouped by ambiguity type and risk level with `metrics.by_group`.
+We measure task success, unnecessary questions, wrong actions, irreversible errors, extra user turns, and how often the agent asks. An unnecessary question is one asked on a fully specified or tool-resolvable task. A wrong action is a write call that does not match the expected action. An irreversible error is a wrong cancellation, return, or exchange call. We will also compare results by ambiguity type and risk level.
 
 ## Error analysis
 
-Pending experiments: inspect episodes with wrong writes, unnecessary clarifications, missed clarifications, and unsuccessful final states. Report counts by ambiguity type and risk level. Compare whether errors cluster around order resolution, item selection, payment method, or policy-required confirmation. Do not infer model findings before the 900 planned episodes are run.
+We will fill in this section after the policy experiments. We should look at examples where the agent acted on the wrong order, asked when a lookup would have worked, or missed a needed question. We should report counts for each ambiguity type and risk level.
 
 ## Limitations
 
-The generated prompts are controlled and explicit, including item and payment identifiers, so they are less natural than many customer requests. The clarification-required class withholds both target and operation and may be easier to detect than subtle linguistic ambiguity. Several variants share a source task, so uncertainty estimates must cluster by source task rather than treating all 90 cases as independent. The risk label is heuristic, and the irreversible metric covers specified write-tool categories rather than every harmful outcome. The deterministic user gives one answer and always confirms confirmation requests; it does not model misunderstanding or refusal. Results from retail cannot automatically generalize to airline or CLAMBER's information-seeking cases.
+These are controlled examples, not natural customer conversations. Some requests include exact item and payment IDs, and the clarification cases leave out a lot of information. That may make them easier than real requests. Three examples come from each source task, so they are not fully independent. The risk labels are a simple rule. The simulated customer always gives one fixed answer and agrees to confirmation requests. Results from retail may not carry over to airline or general information questions.

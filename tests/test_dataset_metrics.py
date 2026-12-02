@@ -20,6 +20,10 @@ class DatasetMetricsTests(unittest.TestCase):
         self.assertEqual(user.reset(), row["user_query"])
         self.assertEqual(user.step("Which order?"), row["clarification_answer"])
         self.assertEqual(user.responses, 1)
+        clarification = [x for x in test if x["ambiguity_type"] == "requires_clarification"]
+        target_first = sum(x["user_query"].find(x["label_evidence"]["target_order_id"]) <
+                           x["user_query"].find(x["label_evidence"]["alternate_order_id"]) for x in clarification)
+        self.assertEqual(target_first, 15)
 
     def test_metrics_denominators_and_wrong_action(self):
         base = {"expected_action": {"tool": "cancel_pending_order", "order_id": "#1", "reason": "x"},
@@ -31,6 +35,12 @@ class DatasetMetricsTests(unittest.TestCase):
         self.assertEqual(result["unnecessary_question_rate"], 1.0)
         self.assertEqual(result["wrong_action_rate"], 0.5)
         self.assertEqual(result["irreversible_error_rate"], 0.5)
+        mixed = episode_metrics(base, False, [
+            {"name": "modify_pending_order_address", "kwargs": {"order_id": "#2"}},
+            {"name": "cancel_pending_order", "kwargs": {"order_id": "#1", "reason": "x"}},
+        ], 0, 0)
+        self.assertTrue(mixed["wrong_action"])
+        self.assertFalse(mixed["irreversible_error"])
 
 
 if __name__ == "__main__":

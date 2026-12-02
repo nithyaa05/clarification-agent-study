@@ -7,12 +7,14 @@ from collections import defaultdict
 def episode_metrics(instance, success, actions, questions, user_turns):
     expected = instance["expected_action"]
     writes = [a for a in actions if a.get("name") not in READ_ONLY and a.get("name") != "respond"]
-    wrong = any(a["name"] != expected["tool"] or a.get("kwargs", {}) != {k: v for k, v in expected.items() if k != "tool"} for a in writes)
+    expected_args = {k: v for k, v in expected.items() if k != "tool"}
+    incorrect = [a for a in writes if a["name"] != expected["tool"] or a.get("kwargs", {}) != expected_args]
+    wrong = bool(incorrect)
     return {
         "task_success": bool(success),
         "unnecessary_question": instance["ambiguity_type"] != "requires_clarification" and questions > 0,
         "wrong_action": wrong,
-        "irreversible_error": any(a["name"] in IRREVERSIBLE for a in writes) and wrong,
+        "irreversible_error": any(a["name"] in IRREVERSIBLE for a in incorrect),
         "user_turns": user_turns,
         "clarification": questions > 0,
     }
