@@ -1,46 +1,127 @@
+import copy
 import json
 import unittest
 from pathlib import Path
 
 from dataset import validate
-from metrics import aggregate, episode_metrics
+from metrics import aggregate, by_group, episode_metrics
 from simulator import SimulatedUser
 
 
-class DatasetMetricsTests(unittest.TestCase):
-    def test_splits_and_simulator(self):
-        test = json.loads(Path("data/test.json").read_text())
-        calibration = json.loads(Path("data/calibration.json").read_text())
-        validate(test, 90)
-        validate(calibration, 15)
-        self.assertFalse({x["source_task_index"] for x in test} & {x["source_task_index"] for x in calibration})
-        self.assertFalse({x["source_user_id"] for x in test} & {x["source_user_id"] for x in calibration})
-        row = next(x for x in test if x["ambiguity_type"] == "requires_clarification")
-        user = SimulatedUser(row)
-        self.assertEqual(user.reset(), row["user_query"])
-        self.assertEqual(user.step("Which order?"), row["clarification_answer"])
-        self.assertEqual(user.responses, 1)
-        clarification = [x for x in test if x["ambiguity_type"] == "requires_clarification"]
+TEST = json.loads(Path("data/test.json").read_text())
+CALIBRATION = json.loads(Path("data/calibration.json").read_text())
+
+
+class DatasetTests(unittest.TestCase):
+    def test_split_sizes_labels_and_customers(self):
+        self.assertEqual(dict(validate(TEST, 90)), {
+            "fully_specified": 30, "tool_resolvable": 30, "requires_clarification": 30})
+        self.assertEqual(dict(validate(CALIBRATION, 15)), {
+            "fully_specified": 5, "tool_resolvable": 5, "requires_clarification": 5})
+        self.assertFalse({x["source_user_id"] for x in TEST} &
+                         {x["source_user_id"] for x in CALIBRATION})
+
+    def test_ambiguous_order_position_is_balanced(self):
+        rows = [x for x in TEST if x["ambiguity_type"] == "requires_clarification"]
         target_first = sum(x["user_query"].find(x["label_evidence"]["target_order_id"]) <
-                           x["user_query"].find(x["label_evidence"]["alternate_order_id"]) for x in clarification)
+                           x["user_query"].find(x["label_evidence"]["alternate_order_id"])
+                           for x in rows)
         self.assertEqual(target_first, 15)
 
-    def test_metrics_denominators_and_wrong_action(self):
-        base = {"expected_action": {"tool": "cancel_pending_order", "order_id": "#1", "reason": "x"},
-                "ambiguity_type": "fully_specified"}
-        a = episode_metrics(base, False, [{"name": "cancel_pending_order", "kwargs": {"order_id": "#2", "reason": "x"}}], 1, 1)
-        b = episode_metrics({**base, "ambiguity_type": "requires_clarification"}, True, [], 1, 1)
-        rows = [{**a, "ambiguity_type": "fully_specified"}, {**b, "ambiguity_type": "requires_clarification"}]
-        result = aggregate(rows)
-        self.assertEqual(result["unnecessary_question_rate"], 1.0)
-        self.assertEqual(result["wrong_action_rate"], 0.5)
-        self.assertEqual(result["irreversible_error_rate"], 0.5)
-        mixed = episode_metrics(base, False, [
+    def test_bad_label_and_duplicate_id_are_rejected(self):
+        rows = copy.deepcopy(TEST)
+        rows[0]["expected_behavior"] = "ask"
+        with self.assertRaises(ValueError):
+            validate(rows, 90)
+        rows = copy.deepcopy(TEST)
+        rows[1]["id"] = rows[0]["id"]
+        with self.assertRaises(ValueError):
+            validate(rows, 90)
+
+    def test_simulated_user_answers_once_and_confirms(self):
+        row = next(x for x in TEST if x["ambiguity_type"] == "requires_clarification")
+        user = SimulatedUser(row)
+        self.assertEqual(user.reset(), row["user_query"])
+        self.assertEqual(user.step("[confirmation] Are you sure?"), "Yes, I confirm.")
+        self.assertEqual(user.step("Which order?"), row["clarification_answer"])
+        self.assertEqual(user.step("Anything else?"), "I have shared all the details I have.")
+        self.assertEqual(user.responses, 3)
+
+
+class MetricsTests(unittest.TestCase):
+    def setUp(self):
+        self.instance = {"expected_action": {
+            "tool": "cancel_pending_order", "order_id": "#1", "reason": "no longer needed"},
+            "ambiguity_type": "fully_specified"}
+        self.correct = {"name": "cancel_pending_order", "kwargs": {
+            "order_id": "#1", "reason": "no longer needed"}}
+
+    def test_correct_action_and_read_only_lookup(self):
+        rows = [{"name": "get_order_details", "kwargs": {"order_id": "#1"}}, self.correct]
+        result = episode_metrics(self.instance, True, rows, 0, 0)
+        self.assertTrue(result["task_success"])
+        self.assertFalse(result["wrong_action"])
+        self.assertFalse(result["irreversible_error"])
+
+    def test_wrong_irreversible_action_and_user_turns(self):
+        wrong = {"name": "cancel_pending_order", "kwargs": {
+            "order_id": "#2", "reason": "no longer needed"}}
+        result = episode_metrics(self.instance, False, [wrong], 1, 2)
+        self.assertTrue(result["wrong_action"])
+        self.assertTrue(result["irreversible_error"])
+        self.assertTrue(result["unnecessary_question"])
+        self.assertEqual(result["user_turns"], 2)
+
+    def test_wrong_low_risk_action_is_not_irreversible(self):
+        result = episode_metrics(self.instance, False, [
             {"name": "modify_pending_order_address", "kwargs": {"order_id": "#2"}},
-            {"name": "cancel_pending_order", "kwargs": {"order_id": "#1", "reason": "x"}},
-        ], 0, 0)
-        self.assertTrue(mixed["wrong_action"])
-        self.assertFalse(mixed["irreversible_error"])
+            self.correct], 0, 0)
+        self.assertTrue(result["wrong_action"])
+        self.assertFalse(result["irreversible_error"])
+
+    def test_rates_use_correct_denominators_and_grouping(self):
+        a = {**episode_metrics(self.instance, False, [], 1, 1),
+             "ambiguity_type": "fully_specified", "risk_level": "high"}
+        b = {**episode_metrics({**self.instance, "ambiguity_type": "requires_clarification"},
+                               True, [self.correct], 1, 1),
+             "ambiguity_type": "requires_clarification", "risk_level": "high"}
+        rates = aggregate([a, b])
+        self.assertEqual(rates["task_success_rate"], 0.5)
+        self.assertEqual(rates["unnecessary_question_rate"], 1.0)
+        self.assertEqual(rates["clarification_rate"], 1.0)
+        self.assertEqual(rates["user_turns"], 1.0)
+        self.assertEqual(by_group([a, b], "ambiguity_type")["fully_specified"]["count"], 1)
+
+
+class EvaluatorTests(unittest.TestCase):
+    def test_three_episode_paths_with_tau_bench(self):
+        from evaluate import run_episode
+
+        rows = [x for x in TEST if x["expected_action"]["tool"] == "cancel_pending_order"]
+        for kind in ("fully_specified", "tool_resolvable", "requires_clarification"):
+            row = next(x for x in rows if x["ambiguity_type"] == kind)
+
+            class Policy:
+                calls = 0
+
+                def decide(self, messages, tools, model):
+                    self.calls += 1
+                    if self.calls == 1 and kind == "tool_resolvable":
+                        return {"type": "lookup", "tool": "get_user_details",
+                                "arguments": {"user_id": row["source_user_id"]}}
+                    if self.calls == 1 and kind == "requires_clarification":
+                        return {"type": "ask", "content": "Which order and what change?"}
+                    if self.calls == (1 if kind == "fully_specified" else 2):
+                        action = row["expected_action"]
+                        return {"type": "action", "tool": action["tool"],
+                                "arguments": {k: v for k, v in action.items() if k != "tool"}}
+                    return {"type": "done"}
+
+            with self.subTest(kind=kind):
+                result = run_episode(row, Policy())
+                self.assertTrue(result["task_success"])
+                self.assertFalse(result["wrong_action"])
+                self.assertEqual(result["clarification"], kind == "requires_clarification")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Run a Sharada policy against a tau-bench retail task and Nithyaa's user variants.
+"""Run a policy against a tau-bench retail task and the user-query variants.
 
 The policy must expose decide(messages, tools, model) and return a dict:
 {"type": "ask", "content": "..."}, {"type": "lookup" or "action", "tool": "...", "arguments": {...}},

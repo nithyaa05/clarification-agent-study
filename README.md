@@ -1,6 +1,6 @@
 # When should a retail agent ask a question?
 
-This is Nithyaa's part of the LLM project. It uses the [τ-bench retail tasks](https://github.com/sierra-research/tau-bench) to test when an agent should act, look up missing information, or ask the user.
+This project uses the [τ-bench retail tasks](https://github.com/sierra-research/tau-bench) to test when an agent should act, look up missing information, or ask the user.
 
 ## Files
 
@@ -10,7 +10,7 @@ This is Nithyaa's part of the LLM project. It uses the [τ-bench retail tasks](h
 - `simulator.py`: gives a fixed answer when the agent asks the user.
 - `evaluate.py`: runs an agent with the τ-bench tools and checks task success.
 - `metrics.py`: calculates the six metrics in the proposal.
-- `report/nithyaa_sections.md`: draft report writing.
+- `report/report_draft.md`: draft report writing.
 
 ## Setup
 
@@ -41,4 +41,4 @@ To rebuild the JSON files, run `.venv/bin/python dataset.py generate --tau-root 
 
 Only give the policy the messages and tool information. The expected action, labels, and clarification answer are for grading and should stay hidden. A confirmation counts as a user turn, but it is not a clarification question.
 
-The examples are controlled versions of the original tasks. Some include item and payment IDs so the expected action is clear. The ambiguous examples leave out both the order choice and the requested change, so they test a fairly obvious kind of ambiguity. We have not run the model experiments yet; those need Sharada's policies and models.
+The examples are controlled versions of the original tasks. Some include item and payment IDs so the expected action is clear. The ambiguous examples leave out both the order choice and the requested change, so they test a fairly obvious kind of ambiguity. Model experiments can be run once the policies and models are available.
