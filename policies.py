@@ -94,13 +94,14 @@ USER_MESSAGE_TOOL: dict[str, Any] = {
         "name": USER_MESSAGE_TOOL_NAME,
         "description": (
             "Send a message to the user. Set message_type to 'clarifying_question' when you "
-            "need information from the user before you can proceed, or 'response' for any "
-            "other message, including your final reply once the request is handled."
+            "need information from the user before you can proceed, 'confirmation' to ask the "
+            "user to approve an action you are about to take, or 'response' for your final "
+            "reply once the request is handled."
         ),
         "parameters": {
             "type": "object",
             "properties": {
-                "message_type": {"type": "string", "enum": ["clarifying_question", "response"]},
+                "message_type": {"type": "string", "enum": ["clarifying_question", "confirmation", "response"]},
                 "content": {"type": "string", "description": "The message text."},
             },
             "required": ["message_type", "content"],
@@ -115,23 +116,25 @@ def agent_tools(tools: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- system prompt
-SYSTEM_PROMPT_VERSION = "base-v1"
+SYSTEM_PROMPT_VERSION = "base-v2"
 _CONFIRMATION_RULE = (
     "- Before taking consequential actions that update the database (cancel, modify, return, "
     "exchange), you have to list the action detail and obtain explicit user confirmation (yes) "
     "to proceed."
 )
 _CONFIRMATION_REPLACEMENT = (
-    "- In this setting the user's request is their authorization: do not ask the user to "
-    "confirm an action whose details they have already given."
+    "- In this setting the user's request is their authorization: you do not need to ask the "
+    "user to confirm an action whose details they have already given. If you do ask, use "
+    "message_type `confirmation`."
 )
 _PROTOCOL = """
 # Interaction protocol
 - Each turn, call exactly one tool.
 - To talk to the user, call `message_user` and set `message_type`:
   `clarifying_question` if you need information from the user before you can proceed,
-  `response` for anything else, including your final reply once the request is handled.
-- A `response` ends the conversation, so only send one when you are done.
+  `confirmation` to ask the user to approve an action you are about to take,
+  `response` for your final reply once the request is handled.
+- A `response` ends the conversation: never use it to ask the user anything.
 """.strip()
 
 
@@ -159,6 +162,8 @@ def generation_to_decision(gen: Generation) -> tuple[Decision | None, str | None
             mtype = call.arguments.get("message_type")
             if mtype == "clarifying_question":
                 return Question(text), problem
+            if mtype == "confirmation":
+                return Question(text, purpose="confirmation"), problem
             if mtype == "response":
                 return Respond(text), problem
             return Respond(text), f"bad_message_type:{mtype!r}"
@@ -244,13 +249,25 @@ FALLBACK_QUESTION = ("Before I make any changes: which order do you mean, and wh
                      "would you like changed?")
 
 
+# The simulated user's fixed answer to a confirmation request (simulator.py).
+CONFIRMATION_REPLY = "Yes, I confirm."
+
+
 def asked_before(messages: list[dict]) -> bool:
-    """True if the agent already asked the user something in this episode.
+    """True if the agent already asked the user a clarifying question in this episode.
 
     In evaluate.py's transcript, an assistant message with text and no tool calls is
-    always a question (a Respond ends the episode)."""
-    return any(m.get("role") == "assistant" and m.get("content") and not m.get("tool_calls")
-               for m in messages)
+    always a question (a Respond ends the episode). A confirmation request is the one
+    the user answered with CONFIRMATION_REPLY; it does not count."""
+    for m, nxt in zip(messages, messages[1:]):
+        if (m.get("role") == "assistant" and m.get("content") and not m.get("tool_calls")
+                and nxt.get("content") != CONFIRMATION_REPLY):
+            return True
+    return False
+
+
+def is_clarification(d: Decision | None) -> bool:
+    return isinstance(d, Question) and d.purpose == "clarification"
 
 
 def is_write(d: Decision | None) -> bool:
@@ -289,6 +306,8 @@ def signature(d: Decision) -> tuple:
     two final responses."""
     if isinstance(d, (Action, Lookup)):
         return (d.kind, d.tool_name, json.dumps(key_args(d.args), sort_keys=True, default=str))
+    if isinstance(d, Question):
+        return (d.kind, d.purpose)
     return (d.kind,)
 
 
@@ -303,6 +322,20 @@ def vote(decisions: list[Decision]) -> tuple[Decision, float]:
     return winner, 1.0 - top / len(decisions)
 
 
+def wrote_before(messages: list[dict]) -> bool:
+    """True if the agent already called a write tool in this episode."""
+    return any(call.get("function", {}).get("name") in WRITE_TOOLS
+               for m in messages if m.get("role") == "assistant"
+               for call in m.get("tool_calls") or [])
+
+
+PREMATURE_RESPONSE_NOTE = (
+    "[Note from the system, not the user: you sent a `response`, which ends the conversation, "
+    "before changing anything for the user. If your message asks the user something or needs "
+    "their reply, send it again with message_type `clarifying_question` or `confirmation`. "
+    "If you are finished, send the same `response` again.]")
+
+
 class SingleSamplePolicy(Policy):
     """One greedy sample, with an optional addendum to the system prompt."""
 
@@ -312,15 +345,37 @@ class SingleSamplePolicy(Policy):
         base = base_system_prompt()
         return base + "\n\n" + self.addendum if self.addendum else base
 
-    def greedy(self, messages, tools, model) -> tuple[Decision, Generation, str | None]:
+    def check_premature_response(self, decision, messages, tools, model, cands, notes):
+        """A final `response` sent before any write often asks the user something (models
+        trained on tau-bench ask for confirmation). Show the model its draft once and let
+        it relabel the message; every relabel is logged in `notes`."""
+        if (not isinstance(decision, Respond) or wrote_before(messages)
+                or decision.text.startswith("[agent produced no usable decision")):
+            return decision
+        retry = [*messages, {"role": "assistant", "content": decision.text},
+                 {"role": "user", "content": PREMATURE_RESPONSE_NOTE}]
+        gen = self.sample(retry, tools, model)[0]
+        cands.append(gen.to_dict())
+        new, problem = generation_to_decision(gen)
+        if new is None:
+            notes.append(f"premature_response_check_failed:{problem}")
+            return decision
+        label = new.purpose if isinstance(new, Question) else new.kind
+        notes.append(f"premature_response_check:{label}")
+        return new
+
+    def greedy(self, messages, tools, model) -> tuple[Decision, list[dict], list[str]]:
+        """One greedy sample -> (decision, candidate dicts, notes)."""
         gen = self.sample(messages, tools, model)[0]
         decision, problem = generation_to_decision(gen)
-        return decision or _fallback_respond(problem), gen, problem
+        decision = decision or _fallback_respond(problem)
+        cands, notes = [gen.to_dict()], [problem] if problem else []
+        decision = self.check_premature_response(decision, messages, tools, model, cands, notes)
+        return decision, cands, notes
 
     def decide(self, messages, tools, model):
-        decision, gen, problem = self.greedy(messages, tools, model)
-        self.record(DecisionLog(self.name, [gen.to_dict()], None, None,
-                                decision_to_dict(decision), [problem] if problem else []))
+        decision, cands, notes = self.greedy(messages, tools, model)
+        self.record(DecisionLog(self.name, cands, None, None, decision_to_dict(decision), notes))
         return decision
 
 
@@ -343,20 +398,19 @@ class AlwaysActPolicy(SingleSamplePolicy):
     name = "always_act"
     system_prompt_version = "always-act-v1"
     addendum = ("# When to ask\n"
-                "- Never ask the user questions. Find missing information with the tools, "
+                "- Never ask the user clarifying questions. Find missing information with the tools, "
                 "and when it stays unclear, act on your best judgment.")
-    reminder = ("Reminder: you may not ask the user anything. Call a tool, or send a "
-                "`response` if you cannot proceed.")
+    reminder = ("Reminder: you may not ask the user clarifying questions. Call a tool, or "
+                "send a `response` if you cannot proceed.")
 
     def decide(self, messages, tools, model):
-        decision, gen, problem = self.greedy(messages, tools, model)
-        cands, notes = [gen.to_dict()], [problem] if problem else []
-        if isinstance(decision, Question):
+        decision, cands, notes = self.greedy(messages, tools, model)
+        if is_clarification(decision):
             retry = [*messages, {"role": "user", "content": self.reminder}]
-            decision, gen, problem = self.greedy(retry, tools, model)
-            cands.append(gen.to_dict())
-            notes.append("question_resampled" + (f":{problem}" if problem else ""))
-            if isinstance(decision, Question):
+            decision, more_cands, more_notes = self.greedy(retry, tools, model)
+            cands += more_cands
+            notes += ["question_resampled", *more_notes]
+            if is_clarification(decision):
                 decision = Respond(decision.text)
                 notes.append("question_suppressed")
         self.record(DecisionLog(self.name, cands, None, None, decision_to_dict(decision), notes))
@@ -370,13 +424,11 @@ class AlwaysAskPolicy(PromptedPolicy):
     name = "always_ask"
 
     def decide(self, messages, tools, model):
-        decision, gen, problem = self.greedy(messages, tools, model)
-        notes = [problem] if problem else []
+        decision, cands, notes = self.greedy(messages, tools, model)
         if is_write(decision) and not asked_before(messages):
             notes.append(f"write_replaced_by_question:{decision.tool_name}")
             decision = Question(FALLBACK_QUESTION)
-        self.record(DecisionLog(self.name, [gen.to_dict()], None, None,
-                                decision_to_dict(decision), notes))
+        self.record(DecisionLog(self.name, cands, None, None, decision_to_dict(decision), notes))
         return decision
 
 
@@ -397,6 +449,7 @@ class SelfConsistencyPolicy(PromptedPolicy):
 
     def decide(self, messages, tools, model):
         gens = self.sample(messages, tools, model, temperature=self.temperature, n=self.n)
+        cands = [g.to_dict() for g in gens]
         decisions, notes = [], []
         for g in gens:
             d, problem = generation_to_decision(g)
@@ -408,12 +461,13 @@ class SelfConsistencyPolicy(PromptedPolicy):
             decision, disagreement, threshold = _fallback_respond("no usable sample"), None, None
         else:
             decision, disagreement = vote(decisions)
+            decision = self.check_premature_response(decision, messages, tools, model, cands, notes)
             threshold = self.threshold_for(decision)
             if is_write(decision) and disagreement > threshold and not asked_before(messages):
                 notes.append(f"write_gated:{decision.tool_name}")
-                question = next((d for d in decisions if isinstance(d, Question)), None)
+                question = next((d for d in decisions if is_clarification(d)), None)
                 decision = Question(question.text if question else FALLBACK_QUESTION)
-        self.record(DecisionLog(self.name, [g.to_dict() for g in gens], disagreement, threshold,
+        self.record(DecisionLog(self.name, cands, disagreement, threshold,
                                 decision_to_dict(decision), notes))
         return decision
 

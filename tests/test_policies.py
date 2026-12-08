@@ -6,7 +6,7 @@ from pathlib import Path
 from metrics import IRREVERSIBLE
 from models import DiskCache, Generation, ModelClient, ToolCall, UsageTracker
 from policies import (HIGH_RISK_TOOLS, POLICIES, USER_MESSAGE_TOOL_NAME, WRITE_TOOLS, Action,
-                      AlwaysAskPolicy, Lookup, AlwaysActPolicy, Question, Respond, RiskAwarePolicy,
+                      AlwaysAskPolicy, Lookup, PromptedPolicy, AlwaysActPolicy, Question, Respond, RiskAwarePolicy,
                       SelfConsistencyPolicy, asked_before, make_policy, signature, vote)
 
 
@@ -77,6 +77,25 @@ class HelperTests(unittest.TestCase):
         self.assertNotEqual(signature(Action("cancel_pending_order", {"order_id": "#W1", "reason": "no longer needed"})),
                             signature(Action("cancel_pending_order", {"order_id": "#W1", "reason": "ordered by mistake"})))
 
+    def test_confirmation_is_not_a_clarification(self):
+        from simulator import SimulatedUser
+        from policies import CONFIRMATION_REPLY, generation_to_decision
+
+        self.assertEqual(SimulatedUser({}).step("[confirmation] ok?"), CONFIRMATION_REPLY)
+        d, problem = generation_to_decision(gen(USER_MESSAGE_TOOL_NAME, {"message_type": "confirmation",
+                                                                         "content": "Proceed?"}))
+        self.assertEqual((d, problem), (Question("Proceed?", purpose="confirmation"), None))
+        confirmed = USER + [{"role": "assistant", "content": "Proceed?"},
+                            {"role": "user", "content": CONFIRMATION_REPLY}]
+        self.assertFalse(asked_before(confirmed))
+        self.assertNotEqual(signature(d), signature(Question("Which order?")))
+
+    def test_always_act_allows_confirmations(self):
+        confirm = gen(USER_MESSAGE_TOOL_NAME, {"message_type": "confirmation", "content": "Proceed?"})
+        with tempfile.TemporaryDirectory() as tmp:
+            d = AlwaysActPolicy().decide(USER, [], QueueClient(tmp, [[confirm]]))
+        self.assertEqual(d.purpose, "confirmation")
+
     def test_asked_before_ignores_tool_calls(self):
         tool_turn = USER + [{"role": "assistant", "content": None, "tool_calls": [{}]},
                             {"role": "tool", "content": "{}"}]
@@ -111,6 +130,26 @@ class PolicyTests(unittest.TestCase):
 
     def test_always_act_system_prompt_differs(self):
         self.assertIn("Never ask the user", AlwaysActPolicy().system_prompt())
+
+    def test_premature_response_is_relabelled_by_the_model(self):
+        respond = lambda text: gen(USER_MESSAGE_TOOL_NAME, {"message_type": "response", "content": text})
+        confirm = gen(USER_MESSAGE_TOOL_NAME, {"message_type": "confirmation", "content": "Proceed?"})
+        p = PromptedPolicy()
+        c = self.client([respond("Shall I proceed (yes/no).")], [confirm])
+        self.assertEqual(p.decide(USER, [], c), Question("Proceed?", purpose="confirmation"))
+        self.assertIn("Note from the system", c.requests[1]["messages"][-1]["content"])
+        self.assertEqual(c.requests[1]["messages"][-2]["content"], "Shall I proceed (yes/no).")
+        self.assertIn("premature_response_check:confirmation", p.logs[-1].notes)
+        self.assertEqual(len(p.logs[-1].candidates), 2)
+        # a model that is really done keeps its response
+        self.assertEqual(p.decide(USER, [], self.client([respond("Bye")], [respond("Bye")])), Respond("Bye"))
+        # after a write, a response ends the episode without a check (one call only)
+        wrote = USER + [{"role": "assistant", "content": None, "tool_calls": [
+            {"id": "c1", "type": "function", "function": {"name": "cancel_pending_order", "arguments": "{}"}}]},
+            {"role": "tool", "tool_call_id": "c1", "content": "{}"}]
+        c = self.client([respond("Done.")])
+        self.assertEqual(p.decide(wrote, [], c), Respond("Done."))
+        self.assertEqual(len(c.requests), 1)
 
     def test_always_ask_replaces_only_the_first_write(self):
         p = AlwaysAskPolicy()
@@ -231,7 +270,8 @@ class PlotTests(unittest.TestCase):
             out = Path(tmp) / "t.png"
             plot_tradeoff.plot(data, "wrong_action_rate", out)
             self.assertGreater(out.stat().st_size, 1000)
-            rows = list(csv.DictReader(out.with_suffix(".csv").open()))
+            with out.with_suffix(".csv").open() as f:
+                rows = list(csv.DictReader(f))
         self.assertEqual([r["policy"] for r in rows], list(pol))
 
 

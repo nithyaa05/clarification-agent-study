@@ -15,15 +15,26 @@ defaults:
 models:
   api:
     backend: anthropic
-    model: claude-opus-5-5
+    model: claude-haiku-5-5
     env_overrides: {model: API_MODEL, effort: API_EFFORT}
-    effort: medium                 # output_config.effort; Opus 5.5's API default is medium
+    effort: medium                 # output_config.effort; Haiku 5.5's API default is medium
     # Current Claude models reject temperature/top_p/top_k. Requested temperatures are
     # recorded in the call log with temperature_applied=false.
     supports_temperature: false
     supports_seed: false
     prompt_caching: true
-    # USD per 1M tokens (Anthropic first-party list prices).
+    # USD per 1M tokens (Anthropic first-party list prices, prompts up to 100K tokens).
+    # Cache prices assume the usual 1.25x (write) and 0.1x (read) of the input price.
+    pricing: {input: 0.10, output: 0.50, cache_write: 0.125, cache_read: 0.01}
+
+  opus:                            # optional comparison run: about 40x the cost of `api`
+    backend: anthropic
+    model: claude-opus-5-5
+    env_overrides: {effort: OPUS_EFFORT}
+    effort: medium
+    supports_temperature: false
+    supports_seed: false
+    prompt_caching: true
     pricing: {input: 4.00, output: 20.00, cache_write: 5.00, cache_read: 0.20}
 
   open:

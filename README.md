@@ -10,7 +10,7 @@ This project uses the [τ-bench retail tasks](https://github.com/sierra-research
 - `simulator.py`: gives a fixed answer when the agent asks the user.
 - `evaluate.py`: runs an agent with the τ-bench tools and checks task success.
 - `metrics.py`: calculates the six metrics in the proposal.
-- `models.py`, `configs/models.yaml`: the Claude (`api`) and open-model (`open`) clients, with a disk cache and usage log.
+- `models.py`, `configs/models.yaml`: the model clients, with a disk cache and usage log. `api` is Claude Haiku 5.5, `open` is Qwen2.5-7B-Instruct, and `opus` (Claude Opus 5.5, about 40x the cost of `api`) is an optional comparison.
 - `policies.py`: the five clarification policies.
 - `experiments.py`: calibrates the sampling policies and runs every policy on the test set.
 - `report/report_draft.md`: draft report writing.
@@ -55,7 +55,9 @@ The examples are controlled versions of the original tasks. Some include item an
 | `self_consistency` | Samples 5 candidates and takes the majority. If the majority is a write action and the samples disagree on its key arguments (tool, order, items, payment, address) by more than a threshold, it asks instead (only once per episode). Case, spacing and list order don't count as disagreement. |
 | `risk_aware` | Like `self_consistency`, with a stricter threshold for cancellations, returns and exchanges. The risk is read from the tool name, never from the labels. |
 
-The two thresholds are tuned on `data/calibration.json` only. `transfer_to_human_agents` is executed as a normal action, so a transfer counts as a failed task.
+The two thresholds are tuned on `data/calibration.json` only.
+
+The agent talks to the user through one tool with three message types: `clarifying_question`, `confirmation` (approve an action; the simulated user always says yes, and it is not counted as a clarification) and `response` (the final reply, which ends the episode). Models trained on τ-bench often send a question as a final `response`. When that happens before the agent has changed anything, the agent is shown its draft once and asked to relabel it; each relabel is logged as `premature_response_check:<label>` in the decision log, so the report can count them. `transfer_to_human_agents` is executed as a normal action, so a transfer counts as a failed task.
 
 ## Running experiments
 
