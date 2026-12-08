@@ -2,7 +2,7 @@
 
     python experiments.py calibrate --model open
     python experiments.py run --model open
-    python experiments.py run --model api --policies prompted,never_ask --limit 6
+    python experiments.py run --model api --policies prompted,always_act --limit 6
 
 Calibration uses only data/calibration.json and writes results/<model>/calibration.json.
 `run` reads those thresholds, evaluates on data/test.json and writes, per model:

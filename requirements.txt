@@ -3,6 +3,7 @@ tau_bench @ git+https://github.com/sierra-research/tau-bench@59a200c6d575d595120
 anthropic==2.18.0          # Backend A (Claude)
 openai==3.66.0             # client for the vLLM OpenAI-compatible server (Backend B)
 PyYAML==6.0.4
+matplotlib==3.11.2        # scripts/plot_tradeoff.py
 transformers==4.55.0       # chat template rendering for the open model + HF fallback
 tokenizers==0.21.4
 huggingface_hub==0.36.2

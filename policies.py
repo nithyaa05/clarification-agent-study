@@ -10,7 +10,7 @@ expected_action, clarification_answer).
 
 Study policies (POLICIES maps name -> class):
 
-* never_ask        - acts or looks things up; never asks the user.
+* always_act       - acts or looks things up; never asks the user.
 * always_ask       - asks one clarifying question before its first write action.
 * prompted         - one greedy sample; the model decides when to ask.
 * self_consistency - samples N candidates; asks when they disagree on a write action
@@ -257,11 +257,38 @@ def is_write(d: Decision | None) -> bool:
     return isinstance(d, Action) and d.tool_name in WRITE_TOOLS
 
 
+def _norm(v: Any) -> Any:
+    if isinstance(v, str):
+        return " ".join(v.split()).casefold()
+    if isinstance(v, list):
+        return [_norm(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _norm(x) for k, x in v.items()}
+    return v
+
+
+def key_args(args: dict[str, Any]) -> dict[str, Any]:
+    """The arguments that decide what a call does, in a canonical form: case and
+    spacing in strings, list order and empty optional fields are ignored. Paired
+    lists (item_ids[i] -> new_item_ids[i]) are compared as a set of pairs."""
+    a = {k: _norm(v) for k, v in args.items() if v not in (None, "", [])}
+    items, new = a.pop("item_ids", None), a.pop("new_item_ids", None)
+    if isinstance(items, list) and isinstance(new, list) and len(items) == len(new):
+        a["item_pairs"] = sorted([str(i), str(n)] for i, n in zip(items, new))
+    else:
+        if items is not None:
+            a["item_ids"] = sorted(map(str, items)) if isinstance(items, list) else items
+        if new is not None:
+            a["new_item_ids"] = sorted(map(str, new)) if isinstance(new, list) else new
+    return a
+
+
 def signature(d: Decision) -> tuple:
-    """What two candidates must share to count as the same decision. Message wording
-    is ignored: two questions agree, as do two final responses."""
+    """What two candidates must share to count as the same decision: the tool and its
+    key arguments (key_args). Message wording is ignored: two questions agree, as do
+    two final responses."""
     if isinstance(d, (Action, Lookup)):
-        return (d.kind, d.tool_name, json.dumps(d.args, sort_keys=True, default=str))
+        return (d.kind, d.tool_name, json.dumps(key_args(d.args), sort_keys=True, default=str))
     return (d.kind,)
 
 
@@ -309,12 +336,12 @@ class PromptedPolicy(SingleSamplePolicy):
                 "clarifying question before you change anything.")
 
 
-class NeverAskPolicy(SingleSamplePolicy):
+class AlwaysActPolicy(SingleSamplePolicy):
     """Never asks. A question is re-sampled once with a reminder; if the model still
     asks, the policy gives up with a Respond (no write, no user turn)."""
 
-    name = "never_ask"
-    system_prompt_version = "never-ask-v1"
+    name = "always_act"
+    system_prompt_version = "always-act-v1"
     addendum = ("# When to ask\n"
                 "- Never ask the user questions. Find missing information with the tools, "
                 "and when it stays unclear, act on your best judgment.")
@@ -408,7 +435,7 @@ class RiskAwarePolicy(SelfConsistencyPolicy):
 
 
 POLICIES: dict[str, type[Policy]] = {
-    p.name: p for p in (NeverAskPolicy, AlwaysAskPolicy, PromptedPolicy,
+    p.name: p for p in (AlwaysActPolicy, AlwaysAskPolicy, PromptedPolicy,
                         SelfConsistencyPolicy, RiskAwarePolicy)
 }
 

@@ -49,10 +49,10 @@ The examples are controlled versions of the original tasks. Some include item an
 
 | Policy | What it does |
 |---|---|
-| `never_ask` | Acts or looks things up, and never asks. If the model asks anyway, it samples again once with a reminder, then gives up. |
+| `always_act` | Acts or looks things up, and never asks. If the model asks anyway, it samples again once with a reminder, then gives up. |
 | `always_ask` | Like `prompted`, but asks a fixed clarifying question before its first write action. |
 | `prompted` | One greedy sample. The model decides when to ask. |
-| `self_consistency` | Samples 5 candidates and takes the majority. If the majority is a write action and the samples disagree by more than a threshold, it asks instead (only once per episode). |
+| `self_consistency` | Samples 5 candidates and takes the majority. If the majority is a write action and the samples disagree on its key arguments (tool, order, items, payment, address) by more than a threshold, it asks instead (only once per episode). Case, spacing and list order don't count as disagreement. |
 | `risk_aware` | Like `self_consistency`, with a stricter threshold for cancellations, returns and exchanges. The risk is read from the tool name, never from the labels. |
 
 The two thresholds are tuned on `data/calibration.json` only. `transfer_to_human_agents` is executed as a normal action, so a transfer counts as a failed task.
@@ -64,5 +64,7 @@ The two thresholds are tuned on `data/calibration.json` only. `transfer_to_human
 .venv/bin/python experiments.py run --model open          # all five policies on the test set
 .venv/bin/python experiments.py run --model api --limit 6 --policies prompted   # a small trial
 ```
+
+Then `.venv/bin/python scripts/plot_tradeoff.py` draws question rate against wrong-action rate for every policy and model (`--metric irreversible_error_rate` for the other version), as `results/tradeoff_<metric>.png` with a CSV of the same numbers.
 
 Results go in `results/<model>/`: one episode file per policy, `summary.json` and `summary.md` (overall, by ambiguity type and by risk level) and `failures.json` for error analysis. Model outputs are cached in `.cache/llm`, so an interrupted run resumes cheaply. The `api` model needs `ANTHROPIC_API_KEY`. The `open` model uses a vLLM server if one is running, otherwise Hugging Face Transformers.

@@ -6,8 +6,8 @@ from pathlib import Path
 from metrics import IRREVERSIBLE
 from models import DiskCache, Generation, ModelClient, ToolCall, UsageTracker
 from policies import (HIGH_RISK_TOOLS, POLICIES, USER_MESSAGE_TOOL_NAME, WRITE_TOOLS, Action,
-                      AlwaysAskPolicy, Lookup, NeverAskPolicy, Question, Respond, RiskAwarePolicy,
-                      SelfConsistencyPolicy, asked_before, make_policy, vote)
+                      AlwaysAskPolicy, Lookup, AlwaysActPolicy, Question, Respond, RiskAwarePolicy,
+                      SelfConsistencyPolicy, asked_before, make_policy, signature, vote)
 
 
 def gen(name, args):
@@ -62,6 +62,21 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(d.args["order_id"], "#W2")
         self.assertEqual(dis, 0.5)
 
+    def test_key_args_ignore_formatting_and_order_but_keep_pairs(self):
+        a = Action("exchange_delivered_order_items", {"order_id": "#W1", "item_ids": ["1", "2"],
+                                                      "new_item_ids": ["10", "20"], "payment_method_id": "gc_1"})
+        b = Action("exchange_delivered_order_items", {"order_id": " #w1", "item_ids": ["2", "1"],
+                                                      "new_item_ids": ["20", "10"], "payment_method_id": "GC_1"})
+        swapped = Action("exchange_delivered_order_items", {"order_id": "#W1", "item_ids": ["1", "2"],
+                                                            "new_item_ids": ["20", "10"], "payment_method_id": "gc_1"})
+        self.assertEqual(signature(a), signature(b))
+        self.assertNotEqual(signature(a), signature(swapped))
+        addr = {"order_id": "#W1", "address1": "1 Main  St", "city": "Austin"}
+        self.assertEqual(signature(Action("modify_pending_order_address", {**addr, "address2": ""})),
+                         signature(Action("modify_pending_order_address", {**addr, "address1": "1 main st"})))
+        self.assertNotEqual(signature(Action("cancel_pending_order", {"order_id": "#W1", "reason": "no longer needed"})),
+                            signature(Action("cancel_pending_order", {"order_id": "#W1", "reason": "ordered by mistake"})))
+
     def test_asked_before_ignores_tool_calls(self):
         tool_turn = USER + [{"role": "assistant", "content": None, "tool_calls": [{}]},
                             {"role": "tool", "content": "{}"}]
@@ -69,7 +84,7 @@ class HelperTests(unittest.TestCase):
         self.assertTrue(asked_before(ASKED))
 
     def test_registry_and_make_policy(self):
-        self.assertEqual(list(POLICIES), ["never_ask", "always_ask", "prompted",
+        self.assertEqual(list(POLICIES), ["always_act", "always_ask", "prompted",
                                           "self_consistency", "risk_aware"])
         p = make_policy("risk_aware", {"threshold": 0.6, "threshold_high": 0.2}, n=3)
         self.assertEqual((p.threshold, p.threshold_high, p.n), (0.6, 0.2, 3))
@@ -85,17 +100,17 @@ class PolicyTests(unittest.TestCase):
     def client(self, *batches):
         return QueueClient(self.tmp.name, batches)
 
-    def test_never_ask_resamples_then_suppresses(self):
+    def test_always_act_resamples_then_suppresses(self):
         c = self.client([ask()], [lookup()])
-        self.assertIsInstance(NeverAskPolicy().decide(USER, [], c), Lookup)
+        self.assertIsInstance(AlwaysActPolicy().decide(USER, [], c), Lookup)
         self.assertIn("Reminder", c.requests[1]["messages"][-1]["content"])
-        p = NeverAskPolicy()
+        p = AlwaysActPolicy()
         d = p.decide(USER, [], self.client([ask("x?")], [ask("y?")]))
         self.assertEqual(d, Respond("y?"))
         self.assertIn("question_suppressed", p.logs[-1].notes)
 
-    def test_never_ask_system_prompt_differs(self):
-        self.assertIn("Never ask the user", NeverAskPolicy().system_prompt())
+    def test_always_act_system_prompt_differs(self):
+        self.assertIn("Never ask the user", AlwaysActPolicy().system_prompt())
 
     def test_always_ask_replaces_only_the_first_write(self):
         p = AlwaysAskPolicy()
@@ -199,6 +214,25 @@ class ExperimentTests(unittest.TestCase):
         self.assertTrue(ep["clarification"])
         self.assertEqual(len(ep["policy_log"]), 3)
         self.assertIn("write_gated:cancel_pending_order", ep["policy_log"][0]["notes"])
+
+
+class PlotTests(unittest.TestCase):
+    def test_plot_writes_png_and_csv_and_merges_overlapping_points(self):
+        import csv
+        import sys
+        sys.path.insert(0, "scripts")
+        import plot_tradeoff
+
+        pol = {"prompted": (0.3, 0.1), "self_consistency": (0.4, 0.0), "risk_aware": (0.4, 0.0)}
+        data = {"m": {"meta": {"model": "fake", "instances": 3},
+                      "policies": {k: {"overall": {"clarification_rate": x, "wrong_action_rate": y}}
+                                   for k, (x, y) in pol.items()}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "t.png"
+            plot_tradeoff.plot(data, "wrong_action_rate", out)
+            self.assertGreater(out.stat().st_size, 1000)
+            rows = list(csv.DictReader(out.with_suffix(".csv").open()))
+        self.assertEqual([r["policy"] for r in rows], list(pol))
 
 
 if __name__ == "__main__":
