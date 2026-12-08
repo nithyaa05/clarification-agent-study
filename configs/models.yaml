@@ -1,0 +1,41 @@
+# Model configuration. Each entry is selectable by its key (e.g. `--models api,open`).
+# Secrets never live here: the Anthropic client reads ANTHROPIC_API_KEY (or an
+# `ant auth login` profile) from the environment.
+#
+# Any field may be overridden by an environment variable named in `env_overrides`.
+
+defaults:
+  cache_dir: .cache/llm            # disk cache of model outputs (gitignored)
+  log_dir: logs                    # model_calls.jsonl and parse_failures.jsonl
+  max_retries: 5
+  retry_base_delay_s: 2.0
+  retry_max_delay_s: 60.0
+  max_tokens: 4096
+
+models:
+  api:
+    backend: anthropic
+    model: claude-opus-5-5
+    env_overrides: {model: API_MODEL, effort: API_EFFORT}
+    effort: medium                 # output_config.effort; Opus 5.5's API default is medium
+    # Current Claude models reject temperature/top_p/top_k. Requested temperatures are
+    # recorded in the call log with temperature_applied=false.
+    supports_temperature: false
+    supports_seed: false
+    prompt_caching: true
+    # USD per 1M tokens (Anthropic first-party list prices).
+    pricing: {input: 4.00, output: 20.00, cache_write: 5.00, cache_read: 0.20}
+
+  open:
+    backend: open
+    model: Qwen/Qwen2.5-7B-Instruct
+    env_overrides: {model: OPEN_MODEL, vllm_base_url: VLLM_BASE_URL, engine: OPEN_ENGINE}
+    # engine: vllm | hf | auto  (auto = vLLM if the server answers, else HF Transformers)
+    engine: auto
+    vllm_base_url: http://localhost:8000/v1
+    hf_device: auto                # auto | cuda | mps | cpu
+    hf_dtype: auto                 # auto | bfloat16 | float16 | float32
+    supports_temperature: true
+    supports_seed: true
+    # Self-hosted: no per-token charge. Set a nonzero price to account for GPU time.
+    pricing: {input: 0.0, output: 0.0, cache_write: 0.0, cache_read: 0.0}

@@ -1,0 +1,11 @@
+# Python 3.11+ (tau-bench uses match statements). Install: pip install -r requirements.txt
+tau_bench @ git+https://github.com/sierra-research/tau-bench@59a200c6d575d595120f1cb70fea53cef0632f6b
+anthropic==2.18.0          # Backend A (Claude)
+openai==3.66.0             # client for the vLLM OpenAI-compatible server (Backend B)
+PyYAML==6.0.4
+transformers==4.55.0       # chat template rendering for the open model + HF fallback
+tokenizers==0.21.4
+huggingface_hub==0.36.2
+torch==2.10.0              # HF fallback only
+accelerate==1.16.0
+# The vLLM server runs on a GPU host, not in this environment: see requirements-vllm.txt.
