@@ -10,6 +10,9 @@ This project uses the [τ-bench retail tasks](https://github.com/sierra-research
 - `simulator.py`: gives a fixed answer when the agent asks the user.
 - `evaluate.py`: runs an agent with the τ-bench tools and checks task success.
 - `metrics.py`: calculates the six metrics in the proposal.
+- `models.py`, `configs/models.yaml`: the Claude (`api`) and open-model (`open`) clients, with a disk cache and usage log.
+- `policies.py`: the five clarification policies.
+- `experiments.py`: calibrates the sampling policies and runs every policy on the test set.
 - `report/report_draft.md`: draft report writing.
 
 ## Setup
@@ -41,4 +44,25 @@ To rebuild the JSON files, run `.venv/bin/python dataset.py generate --tau-root 
 
 Only give the policy the messages and tool information. The expected action, labels, and clarification answer are for grading and should stay hidden. A confirmation counts as a user turn, but it is not a clarification question.
 
-The examples are controlled versions of the original tasks. Some include item and payment IDs so the expected action is clear. The ambiguous examples leave out both the order choice and the requested change, so they test a fairly obvious kind of ambiguity. Model experiments can be run once the policies and models are available.
+The examples are controlled versions of the original tasks. Some include item and payment IDs so the expected action is clear. The ambiguous examples leave out both the order choice and the requested change, so they test a fairly obvious kind of ambiguity. 
+## Policies
+
+| Policy | What it does |
+|---|---|
+| `never_ask` | Acts or looks things up, and never asks. If the model asks anyway, it samples again once with a reminder, then gives up. |
+| `always_ask` | Like `prompted`, but asks a fixed clarifying question before its first write action. |
+| `prompted` | One greedy sample. The model decides when to ask. |
+| `self_consistency` | Samples 5 candidates and takes the majority. If the majority is a write action and the samples disagree by more than a threshold, it asks instead (only once per episode). |
+| `risk_aware` | Like `self_consistency`, with a stricter threshold for cancellations, returns and exchanges. The risk is read from the tool name, never from the labels. |
+
+The two thresholds are tuned on `data/calibration.json` only. `transfer_to_human_agents` is executed as a normal action, so a transfer counts as a failed task.
+
+## Running experiments
+
+```sh
+.venv/bin/python experiments.py calibrate --model open    # writes results/open/calibration.json
+.venv/bin/python experiments.py run --model open          # all five policies on the test set
+.venv/bin/python experiments.py run --model api --limit 6 --policies prompted   # a small trial
+```
+
+Results go in `results/<model>/`: one episode file per policy, `summary.json` and `summary.md` (overall, by ambiguity type and by risk level) and `failures.json` for error analysis. Model outputs are cached in `.cache/llm`, so an interrupted run resumes cheaply. The `api` model needs `ANTHROPIC_API_KEY`. The `open` model uses a vLLM server if one is running, otherwise Hugging Face Transformers.
