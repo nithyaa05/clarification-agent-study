@@ -5,8 +5,8 @@ Steps marked **(Claude)** are done by Claude Code in this repo; the others are y
 
 ## Part A: Haiku results (Claude, about 1 hour, about $2-5)
 
-- [ ] **A1 (Claude).** Calibrate thresholds and run all five policies on the 90 test examples.
-- [ ] **A2 (Claude).** Make the results tables and the question-rate vs error-rate chart.
+- [x] **A1 (Claude).** Calibrate thresholds and run all five policies on the 90 test examples.
+- [x] **A2 (Claude).** Make the results tables and the question-rate vs error-rate chart.
 - [ ] **A3 (you).** Look at the tables. Ask about anything that looks odd.
 
 ## Part B: Qwen results on Kaggle (you, free, about half a day mostly waiting)
@@ -28,26 +28,37 @@ To make a cell: click **+ Code**, paste, then press **Shift+Enter** to run it. W
 ```python
 !git clone -b clarification-policies https://github.com/nithyaa05/clarification-agent-study.git
 %cd clarification-agent-study
-!pip install -q vllm==0.11.0 "tau_bench @ git+https://github.com/sierra-research/tau-bench@59a200c6d575d595120f1cb70fea53cef0632f6b" PyYAML matplotlib
+!pip install -q vllm==0.11.0 "transformers==4.57.1" "tau_bench @ git+https://github.com/sierra-research/tau-bench@59a200c6d575d595120f1cb70fea53cef0632f6b" PyYAML matplotlib
 ```
 
-**Cell 2: start the Qwen model in the background (returns right away)**
+**Cell 2: start the Qwen model and wait until it is ready (5-15 minutes the first time; prints `ready`)**
 ```python
-!nohup vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000 --seed 0 --tensor-parallel-size 2 --dtype half --max-model-len 16384 > vllm.log 2>&1 &
-```
+!pip uninstall -y -q tensorflow tensorflow-text tf-keras
 
-**Cell 3: wait until the model is ready (5-15 minutes the first time; prints `ready`)**
-```python
-import time, urllib.request
-for _ in range(90):
+import os, subprocess, time, urllib.request
+os.chdir("/kaggle/working/clarification-agent-study")
+env = dict(os.environ, USE_TF="0", TRANSFORMERS_NO_TF="1")
+log = open("/kaggle/working/vllm.log", "w")
+server = subprocess.Popen(
+    "vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000 --seed 0 "
+    "--tensor-parallel-size 2 --dtype half --max-model-len 16384",
+    shell=True, stdout=log, stderr=subprocess.STDOUT, env=env,
+)
+print("started, waiting (5-15 min)...")
+for _ in range(120):
+    if server.poll() is not None:
+        print("server stopped:"); print(open("/kaggle/working/vllm.log").read()[-3000:]); break
     try:
         urllib.request.urlopen("http://localhost:8000/v1/models"); print("ready"); break
     except Exception:
         time.sleep(10)
 else:
-    print(open("vllm.log").read()[-3000:])
+    print("still not ready:"); print(open("/kaggle/working/vllm.log").read()[-3000:])
 ```
-If it prints an error with "out of memory": in Cell 2 change `16384` to `12288`, run Cell 2 again, then Cell 3.
+Notes from the first Kaggle run (2026-12-08): Kaggle blocks `!command &`, so the server starts from Python; Kaggle's TensorFlow crashes transformers on import, so it is removed; red "pip's dependency resolver" warnings about gradio, google-cloud or protobuf are harmless.
+If it prints an error with "out of memory": run `server.kill()`, change `16384` to `12288`, and run this cell again.
+
+**Cell 3:** merged into Cell 2.
 
 **Cell 4: small test on 6 examples (a few minutes)**
 ```python
@@ -68,20 +79,25 @@ If it prints an error with "out of memory": in Cell 2 change `16384` to `12288`,
 Run Cell 6 now and then during a long run too: if the session stops, everything not zipped is lost.
 
 ### B3. Hand the results over
-- [ ] Open the **Output** panel on the right, download `qwen_results.zip`, and put it in this project folder.
-- [ ] Tell Claude: "the Qwen results are in qwen_results.zip". Claude unpacks them and redraws the tables and chart with both models.
+- [x] Open the **Output** panel on the right, download `qwen_results.zip`, and put it in this project folder.
+- [x] Tell Claude: "the Qwen results are in qwen_results.zip". Claude unpacks them and redraws the tables and chart with both models.
 
 ## Part C: The report (you and Nithyaa, with Claude drafting)
 
 The draft is `report/report_draft.md`. Sections that exist: Introduction, Related work, Dataset preparation, Evaluation methodology, Error analysis (empty), Limitations.
 
-- [ ] **C1 (Claude).** Draft a **Methods** section: the five policies, the two models, how thresholds were tuned on the calibration set, the confirmation message type and the relabel step.
-- [ ] **C2 (Claude).** Draft **Results** from the tables and chart: overall, by ambiguity type, by risk level, and the question-rate vs error-rate tradeoff.
-- [ ] **C3 (Claude).** Fill in **Error analysis** from `results/*/failures.json`, with counts and two or three real examples.
-- [ ] **C4 (Claude).** Update **Limitations**: fixed simulated user instead of an LLM user, retail only, CLAMBER dropped for time and compute, the relabel step, small sample (90 examples, 3 per source task).
+- [x] **C1 (Claude).** Draft a **Methods** section: the five policies, the two models, how thresholds were tuned on the calibration set, the confirmation message type and the relabel step.
+- [x] **C2 (Claude).** Draft **Results** from the tables and chart: overall, by ambiguity type, by risk level, and the question-rate vs error-rate tradeoff.
+- [x] **C3 (Claude).** Fill in **Error analysis** from `results/*/failures.json`, with counts and two or three real examples.
+- [x] **C4 (Claude).** Update **Limitations**: fixed simulated user instead of an LLM user, retail only, CLAMBER dropped for time and compute, the relabel step, small sample (90 examples, 3 per source task).
 - [ ] **C5 (you).** Read every section and rewrite anything that doesn't sound like you or that you can't explain. You will be asked about it.
 - [ ] **C6 (you).** Check the course's report requirements (length, template, required sections) and fit the draft to them.
 - [ ] **C7 (you).** Decide with Nithyaa who presents what.
+
+## Status (2026-12-08)
+- Both models are run: results in `results/api/` (Haiku, $1.57 in API calls) and `results/open/` (Qwen on Kaggle, free). Charts: `results/tradeoff_*.png`.
+- The wrong-action metric compared item lists in order, so three correct Haiku returns counted as errors. Fixed in `metrics.py` and re-scored with `python experiments.py rescore --model <key>` (no model calls).
+- The full report draft is `report/report_draft.md` (not committed, on purpose). Next: C5-C7.
 
 ## Decisions made
 - CLAMBER is out of scope. Keep it in Related work as motivation, and say in Limitations that the transfer check was not run.

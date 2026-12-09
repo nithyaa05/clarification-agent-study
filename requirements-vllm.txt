@@ -2,3 +2,5 @@
 #   vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000 --seed 0
 # Tool calls are parsed client-side (models.parse_tool_calls), so no --tool-call-parser is needed.
 vllm==0.11.0
+# transformers 5 removed APIs that vLLM 0.11 uses (all_special_tokens_extended)
+transformers==4.57.1

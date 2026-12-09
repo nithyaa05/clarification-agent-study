@@ -160,7 +160,8 @@ class DiskCache:
     def set(self, key: str, value: dict[str, Any]) -> None:
         path = self._path(key)
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(f".tmp{os.getpid()}")
+        # Unique per write: worker threads share a pid and can write the same key at once.
+        tmp = path.with_suffix(f".tmp{os.getpid()}-{uuid.uuid4().hex}")
         tmp.write_text(json.dumps(value, ensure_ascii=False))
         tmp.replace(path)  # atomic on POSIX: a crash never leaves a half-written entry
 
