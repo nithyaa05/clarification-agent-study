@@ -72,6 +72,17 @@ class MetricsTests(unittest.TestCase):
         self.assertTrue(result["unnecessary_question"])
         self.assertEqual(result["user_turns"], 2)
 
+    def test_item_order_does_not_matter_but_pairing_does(self):
+        instance = {"ambiguity_type": "fully_specified", "expected_action": {
+            "tool": "exchange_delivered_order_items", "order_id": "#1",
+            "item_ids": ["a", "b"], "new_item_ids": ["x", "y"], "payment_method_id": "p"}}
+        reordered = {"name": "exchange_delivered_order_items", "kwargs": {
+            "order_id": "#1", "item_ids": ["b", "a"], "new_item_ids": ["y", "x"], "payment_method_id": "p"}}
+        swapped = {"name": "exchange_delivered_order_items", "kwargs": {
+            "order_id": "#1", "item_ids": ["a", "b"], "new_item_ids": ["y", "x"], "payment_method_id": "p"}}
+        self.assertFalse(episode_metrics(instance, True, [reordered], 0, 0)["wrong_action"])
+        self.assertTrue(episode_metrics(instance, False, [swapped], 0, 0)["wrong_action"])
+
     def test_wrong_low_risk_action_is_not_irreversible(self):
         result = episode_metrics(self.instance, False, [
             {"name": "modify_pending_order_address", "kwargs": {"order_id": "#2"}},

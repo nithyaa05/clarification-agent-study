@@ -47,6 +47,8 @@ def points(summary: dict, metric: str) -> list[tuple[str, float, float]]:
 
 
 def plot(data: dict[str, dict], metric: str, out: Path) -> None:
+    # Error rates are small: zoom in so the policies do not all sit on the x axis.
+    ytop = max(0.1, 1.3 * max(y for s in data.values() for _, _, y in points(s, metric)))
     fig, axes = plt.subplots(1, len(data), figsize=(4.6 * len(data), 4.2), sharex=True, sharey=True,
                              squeeze=False)
     for ax, (key, summary) in zip(axes[0], data.items()):
@@ -54,7 +56,7 @@ def plot(data: dict[str, dict], metric: str, out: Path) -> None:
         ax.set_title(f"{key}: {meta['model']}  (n={meta['instances']})", fontsize=10, color=TEXT, loc="left")
         ax.set_xlabel("Question rate (episodes with a clarifying question)", fontsize=9, color=MUTED)
         ax.set_xlim(-0.05, 1.05)
-        ax.set_ylim(-0.05, 1.05)
+        ax.set_ylim(-0.05, 1.05) if metric == "task_success_rate" else ax.set_ylim(-0.005, ytop)
         ax.xaxis.set_major_formatter(PercentFormatter(1.0))
         ax.yaxis.set_major_formatter(PercentFormatter(1.0))
         ax.grid(color=GRID, linewidth=0.8)
@@ -65,7 +67,8 @@ def plot(data: dict[str, dict], metric: str, out: Path) -> None:
             ax.spines[side].set_color(GRID)
         ax.tick_params(colors=MUTED, labelsize=8)
     axes[0][0].set_ylabel(LABELS.get(metric, metric), fontsize=9, color=MUTED)
-    fig.suptitle(f"Question rate vs {LABELS.get(metric, metric).lower()} by policy (lower left is better)",
+    better = "upper left" if metric == "task_success_rate" else "lower left"
+    fig.suptitle(f"Question rate vs {LABELS.get(metric, metric).lower()} by policy ({better} is better)",
                  fontsize=11, color=TEXT, x=0.01, ha="left")
     fig.tight_layout()
     # Labels go last, once limits and layout are final, so overlap checks are accurate.

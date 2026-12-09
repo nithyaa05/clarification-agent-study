@@ -8,7 +8,8 @@ def episode_metrics(instance, success, actions, questions, user_turns):
     expected = instance["expected_action"]
     writes = [a for a in actions if a.get("name") not in READ_ONLY and a.get("name") != "respond"]
     expected_args = {k: v for k, v in expected.items() if k != "tool"}
-    incorrect = [a for a in writes if a["name"] != expected["tool"] or a.get("kwargs", {}) != expected_args]
+    incorrect = [a for a in writes if a["name"] != expected["tool"]
+                 or canonical_args(a.get("kwargs", {})) != canonical_args(expected_args)]
     wrong = bool(incorrect)
     return {
         "task_success": bool(success),
@@ -24,6 +25,22 @@ READ_ONLY = {
     "find_user_id_by_name_zip", "find_user_id_by_email", "get_order_details",
     "get_product_details", "get_user_details", "list_all_product_types", "calculate", "think",
 }
+def canonical_args(args):
+    """Arguments in a form where item order does not matter: tau-bench applies the same
+    change whatever order the items are listed in. Paired lists (item_ids[i] is replaced
+    by new_item_ids[i]) are compared as a set of pairs, so the pairing still counts."""
+    a = dict(args)
+    items, new = a.pop("item_ids", None), a.pop("new_item_ids", None)
+    if isinstance(items, list) and isinstance(new, list) and len(items) == len(new):
+        a["item_pairs"] = sorted(zip(map(str, items), map(str, new)))
+    else:
+        if items is not None:
+            a["item_ids"] = sorted(map(str, items)) if isinstance(items, list) else items
+        if new is not None:
+            a["new_item_ids"] = sorted(map(str, new)) if isinstance(new, list) else new
+    return a
+
+
 IRREVERSIBLE = {"cancel_pending_order", "return_delivered_order_items", "exchange_delivered_order_items"}
 
 

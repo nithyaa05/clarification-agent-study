@@ -24,7 +24,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from evaluate import run_episode
-from metrics import aggregate, by_group
+from metrics import aggregate, by_group, episode_metrics
 from policies import POLICIES, make_policy
 
 ROOT = Path(__file__).resolve().parent
@@ -136,9 +136,44 @@ def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, default=str) + "\n")
 
 
+def write_outputs(out: Path, episodes: dict[str, list[dict]], meta: dict, label: str) -> None:
+    """summary.json, summary.md and failures.json for one model's episodes."""
+    summary = summarize(episodes)
+    write_json(out / "summary.json", {"meta": meta, "policies": summary})
+    (out / "summary.md").write_text(summary_markdown(summary, label))
+    failures = [{"policy": name, "id": e["id"], "ambiguity_type": e["ambiguity_type"],
+                 "risk_level": e["risk_level"], "reasons": failure_reasons(e),
+                 "decisions": e["decisions"]}
+                for name, eps in episodes.items() for e in eps if not e["task_success"] or failure_reasons(e)]
+    write_json(out / "failures.json", failures)
+
+
+def rescore(out: Path) -> None:
+    """Recompute episode metrics from the saved transcripts (no model calls), e.g. after a
+    fix to metrics.py, and rewrite each <policy>.json and the summaries."""
+    by_id = {x["id"]: x for x in load_split("test")}
+    meta = json.loads((out / "summary.json").read_text())["meta"]
+    episodes = {}
+    for name in POLICIES:
+        path = out / f"{name}.json"
+        if not path.exists():
+            continue
+        eps = json.loads(path.read_text())
+        for e in eps:
+            questions = sum(d.get("type") == "ask" and d.get("purpose", "clarification") == "clarification"
+                            for d in e["decisions"])
+            e.update(episode_metrics(by_id[e["id"]], e["task_success"], e["actions"], questions,
+                                     e["user_turns"]))
+        write_json(path, eps)
+        episodes[name] = eps
+        o = aggregate(eps)
+        print(f"{name:17s} " + "  ".join(f"{k}={_fmt(o.get(k))}" for k in SUMMARY_KEYS))
+    write_outputs(out, episodes, meta, f"{out.name} ({meta['model']})")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("calibrate", "run"))
+    ap.add_argument("command", choices=("calibrate", "run", "rescore"))
     ap.add_argument("--model", default="open", help="model key in configs/models.yaml")
     ap.add_argument("--policies", default=",".join(POLICIES))
     ap.add_argument("--n", type=int, default=5, help="samples per decision for the sampling policies")
@@ -152,6 +187,10 @@ def main() -> None:
     unknown = set(names) - set(POLICIES)
     if unknown:
         ap.error(f"unknown policies {sorted(unknown)}; known: {list(POLICIES)}")
+
+    if args.command == "rescore":
+        rescore(RESULTS / args.model)
+        return
 
     from models import get_client
 
@@ -186,18 +225,10 @@ def main() -> None:
         o = aggregate(episodes[name])
         print(f"{name:17s} " + "  ".join(f"{k}={_fmt(o.get(k))}" for k in SUMMARY_KEYS))
 
-    summary = summarize(episodes)
     meta = {"model": model.model, "engine": model.engine, "thresholds": thresholds,
             "n": args.n, "instances": len(instances), "usage": model.tracker.summary()}
-    write_json(out / "summary.json", {"meta": meta, "policies": summary})
-    (out / "summary.md").write_text(summary_markdown(summary, f"{args.model} ({model.model})"))
-    failures = [{"policy": name, "id": e["id"], "ambiguity_type": e["ambiguity_type"],
-                 "risk_level": e["risk_level"], "reasons": failure_reasons(e),
-                 "decisions": e["decisions"]}
-                for name, eps in episodes.items() for e in eps if not e["task_success"] or failure_reasons(e)]
-    write_json(out / "failures.json", failures)
+    write_outputs(out, episodes, meta, f"{args.model} ({model.model})")
     print("usage:", meta["usage"], f"\nwrote {out}")
-
 
 if __name__ == "__main__":
     main()
