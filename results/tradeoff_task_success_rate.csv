@@ -1,0 +1,11 @@
+model_key,model,policy,clarification_rate,task_success_rate
+api,claude-haiku-5-5,always_act,0.0000,0.6556
+api,claude-haiku-5-5,always_ask,1.0000,0.9667
+api,claude-haiku-5-5,prompted,0.3778,0.9667
+api,claude-haiku-5-5,self_consistency,0.3667,0.9667
+api,claude-haiku-5-5,risk_aware,0.3667,0.9667
+open,Qwen/Qwen2.5-7B-Instruct,always_act,0.0000,0.3111
+open,Qwen/Qwen2.5-7B-Instruct,always_ask,0.7667,0.5556
+open,Qwen/Qwen2.5-7B-Instruct,prompted,0.4444,0.6222
+open,Qwen/Qwen2.5-7B-Instruct,self_consistency,0.1111,0.4111
+open,Qwen/Qwen2.5-7B-Instruct,risk_aware,0.1111,0.4111

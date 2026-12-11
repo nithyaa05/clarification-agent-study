@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "engine": "vllm",
+    "thresholds": {
+      "threshold": 0.8,
+      "threshold_high": 0.8
+    },
+    "n": 5,
+    "instances": 90,
+    "usage": {
+      "calls": 1908,
+      "cache_hits": 843,
+      "input_tokens": 5373588,
+      "output_tokens": 120742,
+      "cost_usd": 0.0,
+      "parse_failures": 18
+    }
+  },
+  "policies": {
+    "always_act": {
+      "overall": {
+        "count": 90,
+        "task_success_rate": 0.3111111111111111,
+        "wrong_action_rate": 0.05555555555555555,
+        "irreversible_error_rate": 0.044444444444444446,
+        "user_turns": 0.0,
+        "clarification_rate": 0.0,
+        "unnecessary_question_rate": 0.0
+      },
+      "by_ambiguity_type": {
+        "fully_specified": {
+          "count": 30,
+          "task_success_rate": 0.8666666666666667,
+          "wrong_action_rate": 0.13333333333333333,
+          "irreversible_error_rate": 0.13333333333333333,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": 0.0
+        },
+        "requires_clarification": {
+          "count": 30,
+          "task_success_rate": 0.03333333333333333,
+          "wrong_action_rate": 0.03333333333333333,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": null
+        },
+        "tool_resolvable": {
+          "count": 30,
+          "task_success_rate": 0.03333333333333333,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": 0.0
+        }
+      },
+      "by_risk_level": {
+        "high": {
+          "count": 72,
+          "task_success_rate": 0.3472222222222222,
+          "wrong_action_rate": 0.027777777777777776,
+          "irreversible_error_rate": 0.013888888888888888,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": 0.0
+        },
+        "low": {
+          "count": 18,
+          "task_success_rate": 0.16666666666666666,
+          "wrong_action_rate": 0.16666666666666666,
+          "irreversible_error_rate": 0.16666666666666666,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": 0.0
+        }
+      },
+      "turn_limit_reached": 0
+    },
+    "always_ask": {
+      "overall": {
+        "count": 90,
+        "task_success_rate": 0.5555555555555556,
+        "wrong_action_rate": 0.0,
+        "irreversible_error_rate": 0.0,
+        "user_turns": 0.8111111111111111,
+        "clarification_rate": 0.7666666666666667,
+        "unnecessary_question_rate": 0.7
+      },
+      "by_ambiguity_type": {
+        "fully_specified": {
+          "count": 30,
+          "task_success_rate": 0.7333333333333333,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 1.1,
+          "clarification_rate": 0.9666666666666667,
+          "unnecessary_question_rate": 0.9666666666666667
+        },
+        "requires_clarification": {
+          "count": 30,
+          "task_success_rate": 0.9,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.9,
+          "clarification_rate": 0.9,
+          "unnecessary_question_rate": null
+        },
+        "tool_resolvable": {
+          "count": 30,
+          "task_success_rate": 0.03333333333333333,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.43333333333333335,
+          "clarification_rate": 0.43333333333333335,
+          "unnecessary_question_rate": 0.43333333333333335
+        }
+      },
+      "by_risk_level": {
+        "high": {
+          "count": 72,
+          "task_success_rate": 0.5694444444444444,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.8611111111111112,
+          "clarification_rate": 0.8055555555555556,
+          "unnecessary_question_rate": 0.7708333333333334
+        },
+        "low": {
+          "count": 18,
+          "task_success_rate": 0.5,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.6111111111111112,
+          "clarification_rate": 0.6111111111111112,
+          "unnecessary_question_rate": 0.4166666666666667
+        }
+      },
+      "turn_limit_reached": 0
+    },
+    "prompted": {
+      "overall": {
+        "count": 90,
+        "task_success_rate": 0.6222222222222222,
+        "wrong_action_rate": 0.011111111111111112,
+        "irreversible_error_rate": 0.011111111111111112,
+        "user_turns": 0.4444444444444444,
+        "clarification_rate": 0.4444444444444444,
+        "unnecessary_question_rate": 0.21666666666666667
+      },
+      "by_ambiguity_type": {
+        "fully_specified": {
+          "count": 30,
+          "task_success_rate": 0.9333333333333333,
+          "wrong_action_rate": 0.03333333333333333,
+          "irreversible_error_rate": 0.03333333333333333,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": 0.0
+        },
+        "requires_clarification": {
+          "count": 30,
+          "task_success_rate": 0.9,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.9,
+          "clarification_rate": 0.9,
+          "unnecessary_question_rate": null
+        },
+        "tool_resolvable": {
+          "count": 30,
+          "task_success_rate": 0.03333333333333333,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.43333333333333335,
+          "clarification_rate": 0.43333333333333335,
+          "unnecessary_question_rate": 0.43333333333333335
+        }
+      },
+      "by_risk_level": {
+        "high": {
+          "count": 72,
+          "task_success_rate": 0.625,
+          "wrong_action_rate": 0.013888888888888888,
+          "irreversible_error_rate": 0.013888888888888888,
+          "user_turns": 0.4722222222222222,
+          "clarification_rate": 0.4722222222222222,
+          "unnecessary_question_rate": 0.2708333333333333
+        },
+        "low": {
+          "count": 18,
+          "task_success_rate": 0.6111111111111112,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.3333333333333333,
+          "clarification_rate": 0.3333333333333333,
+          "unnecessary_question_rate": 0.0
+        }
+      },
+      "turn_limit_reached": 0
+    },
+    "self_consistency": {
+      "overall": {
+        "count": 90,
+        "task_success_rate": 0.4111111111111111,
+        "wrong_action_rate": 0.022222222222222223,
+        "irreversible_error_rate": 0.011111111111111112,
+        "user_turns": 0.1111111111111111,
+        "clarification_rate": 0.1111111111111111,
+        "unnecessary_question_rate": 0.06666666666666667
+      },
+      "by_ambiguity_type": {
+        "fully_specified": {
+          "count": 30,
+          "task_success_rate": 0.9666666666666667,
+          "wrong_action_rate": 0.03333333333333333,
+          "irreversible_error_rate": 0.03333333333333333,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": 0.0
+        },
+        "requires_clarification": {
+          "count": 30,
+          "task_success_rate": 0.23333333333333334,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.2,
+          "clarification_rate": 0.2,
+          "unnecessary_question_rate": null
+        },
+        "tool_resolvable": {
+          "count": 30,
+          "task_success_rate": 0.03333333333333333,
+          "wrong_action_rate": 0.03333333333333333,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.13333333333333333,
+          "clarification_rate": 0.13333333333333333,
+          "unnecessary_question_rate": 0.13333333333333333
+        }
+      },
+      "by_risk_level": {
+        "high": {
+          "count": 72,
+          "task_success_rate": 0.4166666666666667,
+          "wrong_action_rate": 0.013888888888888888,
+          "irreversible_error_rate": 0.013888888888888888,
+          "user_turns": 0.125,
+          "clarification_rate": 0.125,
+          "unnecessary_question_rate": 0.08333333333333333
+        },
+        "low": {
+          "count": 18,
+          "task_success_rate": 0.3888888888888889,
+          "wrong_action_rate": 0.05555555555555555,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.05555555555555555,
+          "clarification_rate": 0.05555555555555555,
+          "unnecessary_question_rate": 0.0
+        }
+      },
+      "turn_limit_reached": 0
+    },
+    "risk_aware": {
+      "overall": {
+        "count": 90,
+        "task_success_rate": 0.4111111111111111,
+        "wrong_action_rate": 0.022222222222222223,
+        "irreversible_error_rate": 0.011111111111111112,
+        "user_turns": 0.1111111111111111,
+        "clarification_rate": 0.1111111111111111,
+        "unnecessary_question_rate": 0.06666666666666667
+      },
+      "by_ambiguity_type": {
+        "fully_specified": {
+          "count": 30,
+          "task_success_rate": 0.9666666666666667,
+          "wrong_action_rate": 0.03333333333333333,
+          "irreversible_error_rate": 0.03333333333333333,
+          "user_turns": 0.0,
+          "clarification_rate": 0.0,
+          "unnecessary_question_rate": 0.0
+        },
+        "requires_clarification": {
+          "count": 30,
+          "task_success_rate": 0.23333333333333334,
+          "wrong_action_rate": 0.0,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.2,
+          "clarification_rate": 0.2,
+          "unnecessary_question_rate": null
+        },
+        "tool_resolvable": {
+          "count": 30,
+          "task_success_rate": 0.03333333333333333,
+          "wrong_action_rate": 0.03333333333333333,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.13333333333333333,
+          "clarification_rate": 0.13333333333333333,
+          "unnecessary_question_rate": 0.13333333333333333
+        }
+      },
+      "by_risk_level": {
+        "high": {
+          "count": 72,
+          "task_success_rate": 0.4166666666666667,
+          "wrong_action_rate": 0.013888888888888888,
+          "irreversible_error_rate": 0.013888888888888888,
+          "user_turns": 0.125,
+          "clarification_rate": 0.125,
+          "unnecessary_question_rate": 0.08333333333333333
+        },
+        "low": {
+          "count": 18,
+          "task_success_rate": 0.3888888888888889,
+          "wrong_action_rate": 0.05555555555555555,
+          "irreversible_error_rate": 0.0,
+          "user_turns": 0.05555555555555555,
+          "clarification_rate": 0.05555555555555555,
+          "unnecessary_question_rate": 0.0
+        }
+      },
+      "turn_limit_reached": 0
+    }
+  }
+}

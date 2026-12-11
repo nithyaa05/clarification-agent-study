@@ -1,0 +1,129 @@
+{
+  "n": 5,
+  "grid": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "threshold": 0.8,
+  "threshold_high": 0.8,
+  "self_consistency_grid": [
+    {
+      "threshold": 0.0,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.06666666666666667,
+      "clarification_rate": 0.06666666666666667,
+      "unnecessary_question_rate": 0.1
+    },
+    {
+      "threshold": 0.2,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.06666666666666667,
+      "clarification_rate": 0.06666666666666667,
+      "unnecessary_question_rate": 0.1
+    },
+    {
+      "threshold": 0.4,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    }
+  ],
+  "risk_aware_grid": [
+    {
+      "threshold": 0.8,
+      "threshold_high": 0.0,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "threshold_high": 0.2,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "threshold_high": 0.4,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "threshold_high": 0.6,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "threshold_high": 0.8,
+      "count": 15,
+      "task_success_rate": 0.3333333333333333,
+      "wrong_action_rate": 0.0,
+      "irreversible_error_rate": 0.0,
+      "user_turns": 0.0,
+      "clarification_rate": 0.0,
+      "unnecessary_question_rate": 0.0
+    }
+  ],
+  "usage": {
+    "calls": 502,
+    "cache_hits": 462,
+    "input_tokens": 199623,
+    "output_tokens": 10759,
+    "cost_usd": 0.0,
+    "parse_failures": 10
+  }
+}
