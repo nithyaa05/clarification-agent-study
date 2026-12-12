@@ -5,3 +5,6 @@ results/*
 !results/.gitkeep
 .cache/
 logs/
+
+# Report draft stays local, never on GitHub
+report/report_draft.md
